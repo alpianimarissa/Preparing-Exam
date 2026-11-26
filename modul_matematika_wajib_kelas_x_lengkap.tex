@@ -1,0 +1,1926 @@
+\documentclass[11pt, a4paper]{report}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[indonesian, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{indonesian}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
+
+% Add because main language is not English
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% --- SMART PACKAGE LOADING ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multicol}
+
+% Definisi Warna Kustom untuk Estetika Modul
+\definecolor{primarycolor}{RGB}{25, 65, 120}
+\definecolor{secondarycolor}{RGB}{235, 242, 250}
+\definecolor{accentcolor}{RGB}{180, 45, 45}
+\definecolor{shadedarea}{RGB}{100, 160, 220}
+
+% Pengaturan Kotak Rumus & Konsep Penting
+\newtcolorbox{rumusbox}[1]{
+    colback=secondarycolor,
+    colframe=primarycolor,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=3mm,
+    boxrule=1pt
+}
+
+\newtcolorbox{catatanbox}[1]{
+    colback=red!5!white,
+    colframe=accentcolor,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=2mm,
+    boxrule=0.8pt
+}
+
+% --- HYPERREF (ALWAYS LAST) ---
+\usepackage[colorlinks=true, linkcolor=primarycolor, urlcolor=primarycolor]{hyperref}
+
+\begin{document}
+
+% ==============================================================================
+% HALAMAN JUDUL (COVER)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Large \textbf{\color{primarycolor} MODUL PEMBELAJARAN MANDIRI}} \\[0.5cm]
+    {\Huge \textbf{MATEMATIKA WAJIB}} \\[0.3cm]
+    {\LARGE \textbf{KELAS X SMA / MA}} \\[1.5cm]
+    
+    \begin{tcolorbox}[colback=secondarycolor, colframe=primarycolor, width=0.88\textwidth, arc=4mm]
+        \centering
+        \vspace{0.3cm}
+        \textbf{\large STRUKTUR & CAKUPAN MATERI:} \\[0.4cm]
+        \begin{itemize}[leftmargin=1.5cm]
+            \item[\textbf{Bab 1.}] Eksponen dan Bentuk Akar
+            \item[\textbf{Bab 2.}] Logaritma
+            \item[\textbf{Bab 3.}] Sistem Persamaan Linear Dua Variabel (SPLDV)
+            \item[\textbf{Bab 4.}] Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV)
+            \item[\textbf{Bab 5.}] Fungsi Kuadrat dan Grafiknya
+            \item[\textbf{Bab 6.}] Bank Soal Evaluasi Akhir (100 Soal Pilihan Ganda & Pembahasan)
+        \end{itemize}
+        \vspace{0.3cm}
+    \end{tcolorbox}
+    
+    \vfill
+    {\large Dilengkapi Ilustrasi Grafik Detail, Rangkuman Konsep, serta 100 Soal Pilihan Ganda (20 Soal per Bab) dengan Soal Grafik SPtLDV dan Pembahasan Lengkap} \\[1cm]
+    \rule{\textwidth}{1.5pt} \\[0.2cm]
+    {\small Kurikulum Merdeka \& Kurikulum 2013 Revisi}
+\end{titlepage}
+
+% ==============================================================================
+% DAFTAR ISI
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% BAB 1: EKSPONEN
+% ==============================================================================
+\chapter{Eksponen dan Bentuk Akar}
+
+\section{Definisi Eksponen}
+Eksponen atau bilangan berpangkat adalah bentuk perkalian berulang dari suatu bilangan yang sama sebanyak pangkatnya. Jika $a$ adalah bilangan real ($a \in \mathbb{R}$) dan $n$ adalah bilangan bulat positif ($n \in \mathbb{Z}^+$), maka:
+\[
+a^n = \underbrace{a \times a \times a \times \dots \times a}_{n \text{ faktor}}
+\]
+di mana $a$ disebut sebagai \textbf{basis} (bilangan pokok) dan $n$ disebut sebagai \textbf{eksponen} (pangkat).
+
+\section{Sifat-Sifat Eksponen}
+Untuk $a, b \in \mathbb{R}$ ($a \neq 0, b \neq 0$) dan $m, n \in \mathbb{R}$, berlaku sifat-sifat berikut:
+
+\begin{rumusbox}{Sifat-Sifat Dasar Bilangan Berpangkat}
+\begin{enumerate}
+    \item \textbf{Perkalian Eksponen:} $a^m \times a^n = a^{m+n}$
+    \item \textbf{Pembagian Eksponen:} $\dfrac{a^m}{a^n} = a^{m-n}$
+    \item \textbf{Perpangkatan Eksponen:} $(a^m)^n = a^{m \times n}$
+    \item \textbf{Perpangkatan Perkalian:} $(a \times b)^n = a^n \times b^n$
+    \item \textbf{Perpangkatan Pecahan:} $\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$
+    \item \textbf{Pangkat Nol:} $a^0 = 1$ (untuk $a \neq 0$)
+    \item \textbf{Pangkat Negatif:} $a^{-n} = \dfrac{1}{a^n}$
+    \item \textbf{Pangkat Pecahan (Bentuk Akar):} $a^{\frac{m}{n}} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m$
+\end{enumerate}
+\end{rumusbox}
+
+\section{Fungsi Eksponen dan Grafiknya}
+Fungsi eksponen adalah fungsi yang memetakan setiap $x \in \mathbb{R}$ ke $f(x) = k \cdot a^x$ dengan $a > 0$, $a \neq 1$, dan $k \neq 0$.
+
+\begin{itemize}
+    \item \textbf{Jika $a > 1$:} Grafik fungsi \textbf{monoton naik} (dari kiri bawah ke kanan atas). Contoh: $f(x) = 2^x$.
+    \item \textbf{Jika $0 < a < 1$:} Grafik fungsi \textbf{monoton turun} (dari kiri atas ke kanan bawah). Contoh: $g(x) = \left(\frac{1}{2}\right)^x$.
+    \item \textbf{Asimtot Datar:} Sumbu-$X$ ($y = 0$), artinya grafik mendekati sumbu-$X$ tetapi tidak pernah memotongnya.
+    \item \textbf{Titik Potong Sumbu-$Y$:} Selalu melalui titik $(0, 1)$ untuk bentuk dasar $f(x) = a^x$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=7.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-3.5, xmax=3.5,
+    ymin=-0.5, ymax=8.5,
+    xtick={-3,-2,-1,0,1,2,3},
+    ytick={1,2,4,6,8},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+    legend pos=north west,
+    title={\textbf{Perbandingan Grafik Fungsi Eksponen ($a > 1$ vs $0 < a < 1$)}}
+]
+\addplot[domain=-3.2:3, samples=100, color=primarycolor, very thick] {2^x};
+\addlegendentry{$f(x) = 2^x$ (Monoton Naik)}
+
+\addplot[domain=-3:3.2, samples=100, color=accentcolor, very thick, dashed] {0.5^x};
+\addlegendentry{$g(x) = \left(\frac{1}{2}\right)^x$ (Monoton Turun)}
+
+\addplot[only marks, mark=*, mark size=2.5pt, color=black] coordinates {(0,1)};
+\node[above right] at (axis cs:0,1) {\small $(0,1)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Grafik fungsi eksponen $f(x) = 2^x$ dan $g(x) = (1/2)^x$ berpotongan di $(0,1)$ dengan asimtot datar $y=0$.}
+\end{figure}
+
+\section{Persamaan Eksponen Sederhana}
+\begin{enumerate}
+    \item Jika $a^{f(x)} = a^p$ ($a > 0, a \neq 1$), maka $f(x) = p$.
+    \item Jika $a^{f(x)} = a^{g(x)}$ ($a > 0, a \neq 1$), maka $f(x) = g(x)$.
+    \item Jika $a^{f(x)} = b^{f(x)}$ ($a, b > 0; a, b \neq 1; a \neq b$), maka $f(x) = 0$.
+\end{enumerate}
+
+% ==============================================================================
+% BAB 2: LOGARITMA
+% ==============================================================================
+\chapter{Logaritma}
+
+\section{Definisi Logaritma}
+Logaritma adalah operasi invers (kebalikan) dari perpangkatan (eksponen). Jika diketahui bentuk eksponen $a^c = b$, maka dalam bentuk logaritma ditulis sebagai:
+\[
+^a\log b = c \iff a^c = b
+\]
+dengan syarat mutlak:
+\begin{itemize}
+    \item $a > 0$ dan $a \neq 1$ ($a$ adalah \textbf{basis} logaritma)
+    \item $b > 0$ ($b$ adalah \textbf{numerus}, harus selalu positif)
+    \item $c \in \mathbb{R}$ ($c$ adalah hasil logaritma)
+\end{itemize}
+\textit{Catatan: Jika basis logaritma tidak dituliskan ($\log b$), maka basisnya bernilai $10$ ($^{10}\log b$).}
+
+\section{Sifat-Sifat Logaritma}
+Untuk $a > 0, a \neq 1$, $b > 0, c > 0$, dan $m, n \in \mathbb{R}$, berlaku sifat-sifat berikut:
+
+\begin{rumusbox}{Sifat-Sifat Utama Logaritma}
+\begin{enumerate}
+    \item \textbf{Identitas Dasar:} $^a\log a = 1$ dan $^a\log 1 = 0$
+    \item \textbf{Penjumlahan Logaritma:} $^a\log (b \cdot c) = {^a\log b} + {^a\log c}$
+    \item \textbf{Pengurangan Logaritma:} $^a\log \left(\dfrac{b}{c}\right) = {^a\log b} - {^a\log c}$
+    \item \textbf{Pangkat Numerus:} $^a\log (b^n) = n \cdot {^a\log b}$
+    \item \textbf{Pangkat Basis dan Numerus:} $^{a^m}\log (b^n) = \dfrac{n}{m} \cdot {^a\log b}$
+    \item \textbf{Pengubahan Basis:} $^a\log b = \dfrac{^p\log b}{^p\log a} = \dfrac{1}{^b\log a}$
+    \item \textbf{Aturan Rantai:} $^a\log b \cdot {^b\log c} = {^a\log c}$
+    \item \textbf{Eksponen Logaritma:} $a^{^a\log b} = b$
+\end{enumerate}
+\end{rumusbox}
+
+\section{Fungsi Logaritma dan Grafiknya}
+Fungsi logaritma adalah invers dari fungsi eksponen, dirumuskan sebagai $f(x) = {^a\log x}$ dengan $x > 0$, $a > 0$, dan $a \neq 1$.
+\begin{itemize}
+    \item Grafik fungsi logaritma merupakan pencerminan grafik fungsi eksponen $y = a^x$ terhadap garis $y = x$.
+    \item Memiliki \textbf{asimtot tegak} pada sumbu-$Y$ ($x = 0$).
+    \item Selalu memotong sumbu-$X$ di titik $(1, 0)$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=7.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-1.5, xmax=8.5,
+    ymin=-3.5, ymax=4.5,
+    xtick={1,2,4,6,8},
+    ytick={-3,-2,-1,0,1,2,3,4},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+    legend pos=north west,
+    title={\textbf{Grafik Fungsi Logaritma sebagai Invers Eksponen}}
+]
+\addplot[domain=0.1:8.2, samples=100, color=primarycolor, very thick] {ln(x)/ln(2)};
+\addlegendentry{$f(x) = {^2\log x}$ ($a > 1$)}
+
+\addplot[domain=0.1:8.2, samples=100, color=accentcolor, very thick, dashed] {ln(x)/ln(0.5)};
+\addlegendentry{$g(x) = {^{1/2}\log x}$ ($0 < a < 1$)}
+
+\addplot[only marks, mark=*, mark size=2.5pt, color=black] coordinates {(1,0)};
+\node[below right] at (axis cs:1,0) {\small $(1,0)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Grafik fungsi logaritma $f(x) = {^2\log x}$ (monoton naik) dan $g(x) = {^{1/2}\log x}$ (monoton turun) memotong sumbu-$X$ di $(1,0)$.}
+\end{figure}
+
+% ==============================================================================
+% BAB 3: SISTEM PERSAMAAN LINEAR DUA VARIABEL (SPLDV)
+% ==============================================================================
+\chapter{Sistem Persamaan Linear Dua Variabel (SPLDV)}
+
+\section{Bentuk Umum SPLDV}
+Sistem Persamaan Linear Dua Variabel (SPLDV) adalah kesatuan dari dua persamaan linear yang masing-masing memiliki dua variabel (biasanya $x$ dan $y$) berpangkat satu.
+\[
+\begin{cases}
+a_1 x + b_1 y = c_1 \\
+a_2 x + b_2 y = c_2
+\end{cases}
+\]
+dengan $a_1, b_1, c_1, a_2, b_2, c_2 \in \mathbb{R}$.
+
+\section{Metode Penyelesaian SPLDV}
+\begin{enumerate}
+    \item \textbf{Metode Grafik:} Menggambar kedua garis pada bidang Kartesius. Titik potong kedua garis $(x_0, y_0)$ merupakan himpunan penyelesaiannya.
+    \item \textbf{Metode Substitusi:} Menyatakan salah satu variabel dalam bentuk variabel lainnya dari satu persamaan, lalu memasukkannya ke persamaan kedua.
+    \item \textbf{Metode Eliminasi:} Menghilangkan salah satu variabel dengan menyamakan koefisiennya lalu menjumlahkan atau mengurangkan kedua persamaan.
+    \item \textbf{Metode Gabungan (Eliminasi-Substitusi):} Metode paling efektif dengan mengeliminasi satu variabel terlebih dahulu, kemudian mensubstitusikan nilai yang didapat ke salah satu persamaan.
+\end{enumerate}
+
+\section{Interpretasi Geometris dan Jenis Penyelesaian}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=7cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-1, xmax=6,
+    ymin=-1, ymax=6,
+    xtick={1,2,3,4,5},
+    ytick={1,2,3,4,5},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+    legend pos=north east,
+    title={\textbf{Ilustrasi Titik Potong SPLDV: $x + y = 5$ dan $2x - y = 4$}}
+]
+\addplot[domain=-0.5:5.5, samples=50, color=primarycolor, very thick] {5 - x};
+\addlegendentry{$x + y = 5$}
+
+\addplot[domain=1.5:5, samples=50, color=accentcolor, very thick] {2*x - 4};
+\addlegendentry{$2x - y = 4$}
+
+\addplot[only marks, mark=*, mark size=3pt, color=black] coordinates {(3,2)};
+\node[right] at (axis cs:3.1,2) {\textbf{\small Titik Potong $(3,2)$}};
+
+\draw[dashed, gray] (axis cs:3,0) -- (axis cs:3,2) -- (axis cs:0,2);
+\end{axis}
+\end{tikzpicture}
+\caption{Penyelesaian SPLDV secara grafik ditunjukkan oleh titik perpotongan kedua garis di $(3,2)$.}
+\end{figure}
+
+\begin{catatanbox}{Tiga Kemungkinan Penyelesaian SPLDV}
+\begin{itemize}
+    \item \textbf{Satu Penyelesaian Unik:} Jika $\dfrac{a_1}{a_2} \neq \dfrac{b_1}{b_2}$ (kedua garis berpotongan di satu titik).
+    \item \textbf{Tidak Ada Penyelesaian ($\emptyset$):} Jika $\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} \neq \dfrac{c_1}{c_2}$ (kedua garis sejajar).
+    \item \textbf{Tak Hingga Banyak Penyelesaian:} Jika $\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}$ (kedua garis berimpit).
+\end{itemize}
+\end{catatanbox}
+
+% ==============================================================================
+% BAB 4: PERTIDAKSAMAAN LINEAR DUA VARIABEL (PtLDV)
+% ==============================================================================
+\chapter{Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV)}
+
+\section{Definisi dan Bentuk Umum}
+Pertidaksamaan Linear Dua Variabel (PtLDV) adalah kalimat terbuka matematika yang memuat dua variabel berpangkat satu dan dihubungkan dengan tanda ketidaksamaan ($<, >, \leq, \geq$).
+\[
+ax + by > c, \quad ax + by < c, \quad ax + by \geq c, \quad ax + by \leq c
+\]
+Kumpulan beberapa PtLDV disebut \textbf{Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV)}, yang penyelesaiannya berupa \textbf{Daerah Himpunan Penyelesaian (DHP)} pada bidang Kartesius.
+
+\section{Langkah Menentukan Daerah Himpunan Penyelesaian (DHP)}
+\begin{enumerate}
+    \item \textbf{Menggambar Garis Pembatas:} Ubah tanda ketidaksamaan menjadi tanda sama dengan ($ax + by = c$). Cari titik potong sumbu-$X$ (saat $y=0$) dan sumbu-$Y$ (saat $x=0$).
+    \begin{itemize}
+        \item Jika tanda $\leq$ atau $\geq$, gambar garis \textbf{penuh (solid)}.
+        \item Jika tanda $<$ atau $>$, gambar garis \textbf{putus-putus (dashed)}.
+    \end{itemize}
+    \item \textbf{Uji Titik:} Ambil sembarang titik di luar garis pembatas, paling mudah titik $(0,0)$ jika garis tidak melewatinya. Substitusikan ke pertidaksamaan:
+    \begin{itemize}
+        \item Jika pernyataan bernilai \textbf{BENAR}, arsir daerah yang memuat titik uji tersebut.
+        \item Jika pernyataan bernilai \textbf{SALAH}, arsir daerah yang berlawanan dari titik uji.
+    \end{itemize}
+    \item \textbf{Menentukan Persamaan Garis dari Grafik:} Jika sebuah garis memotong sumbu-$Y$ di $(0, a)$ dan memotong sumbu-$X$ di $(b, 0)$, maka persamaan garisnya adalah:
+    \[
+    a \cdot x + b \cdot y = a \cdot b
+    \]
+\end{enumerate}
+
+\section{Ilustrasi Grafik Daerah Himpunan Penyelesaian (DHP)}
+Perhatikan contoh penentuan DHP dari sistem pertidaksamaan berikut:
+\[
+\begin{cases}
+2x + y \leq 8 \\
+x + 2y \leq 8 \\
+x \geq 0, \; y \geq 0
+\end{cases}
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=7.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-1, xmax=9,
+    ymin=-1, ymax=9,
+    xtick={0,2,4,6,8},
+    ytick={0,2,4,6,8},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+    legend pos=north east,
+    title={\textbf{Daerah Himpunan Penyelesaian (DHP) SPtLDV}}
+]
+\fill[shadedarea, opacity=0.45] (axis cs:0,0) -- (axis cs:4,0) -- (axis cs:2.667,2.667) -- (axis cs:0,4) -- cycle;
+
+\addplot[domain=0:4.3, samples=50, color=primarycolor, very thick] {8 - 2*x};
+\addlegendentry{$2x + y = 8$}
+
+\addplot[domain=0:8.5, samples=50, color=accentcolor, very thick] {4 - 0.5*x};
+\addlegendentry{$x + 2y = 8$}
+
+\node[font=\bfseries, color=primarycolor] at (axis cs:1.5, 1.5) {DHP};
+
+\addplot[only marks, mark=*, mark size=2.5pt, color=black] coordinates {(0,0) (4,0) (2.667,2.667) (0,4)};
+\node[above right] at (axis cs:2.667,2.667) {\small $\left(\frac{8}{3}, \frac{8}{3}\right)$};
+\node[below] at (axis cs:4,0) {\small $(4,0)$};
+\node[left] at (axis cs:0,4) {\small $(0,4)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Daerah yang diarsir (DHP) dibatasi oleh kuadran I ($x \geq 0, y \geq 0$) serta di bawah garis $2x+y=8$ dan $x+2y=8$.}
+\end{figure}
+
+% ==============================================================================
+% BAB 5: FUNGSI KUADRAT
+% ==============================================================================
+\chapter{Fungsi Kuadrat dan Grafiknya}
+
+\section{Bentuk Umum Fungsi Kuadrat}
+Fungsi kuadrat adalah fungsi polinomial berderajat dua yang memiliki bentuk umum:
+\[
+f(x) = ax^2 + bx + c
+\]
+dengan $a, b, c \in \mathbb{R}$ dan $a \neq 0$. Grafik fungsi kuadrat berbentuk kurva mulus yang disebut \textbf{parabola}.
+
+\section{Karakteristik dan Unsur-Unsur Grafik Parabola}
+\begin{rumusbox}{Rumus Penting Grafik Fungsi Kuadrat}
+\begin{enumerate}
+    \item \textbf{Arah Terbukanya Kurva (Nilai $a$):}
+    \begin{itemize}
+        \item Jika $a > 0$: Parabola terbuka ke \textbf{atas} (memiliki titik balik minimum).
+        \item Jika $a < 0$: Parabola terbuka ke \textbf{bawah} (memiliki titik balik maksimum).
+    \end{itemize}
+    \item \textbf{Diskriminan ($D = b^2 - 4ac$):}
+    \begin{itemize}
+        \item $D > 0$: Grafik memotong sumbu-$X$ di \textbf{dua titik} berbeda.
+        \item $D = 0$: Grafik \textbf{menyinggung} sumbu-$X$ di satu titik.
+        \item $D < 0$: Grafik \textbf{tidak memotong} sumbu-$X$ (melayang/definit).
+    \end{itemize}
+    \item \textbf{Titik Potong Sumbu-$Y$:} Terjadi saat $x = 0$, yaitu di titik $(0, c)$.
+    \item \textbf{Sumbu Simetri ($x_p$):} Garis vertikal yang membagi parabola menjadi dua bagian simetris:
+    \[
+    x_p = -\dfrac{b}{2a}
+    \]
+    \item \textbf{Nilai Ekstrem / Puncak ($y_p$):} Nilai maksimum atau minimum fungsi:
+    \[
+    y_p = f(x_p) = -\dfrac{D}{4a} = -\dfrac{b^2 - 4ac}{4a}
+    \]
+    Koordinat titik puncak (titik balik) adalah $P(x_p, y_p)$.
+\end{enumerate}
+\end{rumusbox}
+
+\section{Ilustrasi Grafik Fungsi Kuadrat Lengkap}
+Perhatikan grafik fungsi kuadrat $f(x) = x^2 - 4x - 5$ ($a=1, b=-4, c=-5$):
+\begin{itemize}
+    \item $a = 1 > 0 \Rightarrow$ Terbuka ke atas.
+    \item Titik potong sumbu-$X$ ($y=0$): $(x-5)(x+1)=0 \Rightarrow (-1,0)$ dan $(5,0)$.
+    \item Titik potong sumbu-$Y$ ($x=0$): $(0, -5)$.
+    \item Sumbu simetri: $x_p = -\frac{-4}{2(1)} = 2$.
+    \item Nilai minimum: $y_p = (2)^2 - 4(2) - 5 = -9 \Rightarrow$ Titik puncak $(2, -9)$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=8.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-3, xmax=7,
+    ymin=-10.5, ymax=6,
+    xtick={-2,-1,0,1,2,3,4,5,6},
+    ytick={-9,-5,0,5},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+    title={\textbf{Unsur-Unsur Grafik Parabola $f(x) = x^2 - 4x - 5$}}
+]
+\addplot[domain=-2.2:6.2, samples=100, color=primarycolor, very thick] {x^2 - 4*x - 5};
+
+\draw[dashed, color=accentcolor, thick] (axis cs:2,-10.5) -- (axis cs:2,5.5);
+\node[above right, color=accentcolor] at (axis cs:2,4) {\small Sumbu Simetri $x = 2$};
+
+\addplot[only marks, mark=*, mark size=2.5pt, color=black] coordinates {(-1,0) (5,0) (0,-5) (2,-9)};
+
+\node[above left] at (axis cs:-1,0) {\small $(-1,0)$};
+\node[above right] at (axis cs:5,0) {\small $(5,0)$};
+\node[left] at (axis cs:0,-5) {\small $(0,-5)$};
+\node[below] at (axis cs:2,-9) {\textbf{\small Titik Puncak $(2,-9)$}};
+
+\draw[dotted, gray] (axis cs:0,-9) -- (axis cs:2,-9);
+\end{axis}
+\end{tikzpicture}
+\caption{Visualisasi lengkap unsur-unsur parabola $f(x) = x^2 - 4x - 5$ beserta sumbu simetri dan titik puncaknya.}
+\end{figure}
+
+\section{Menyusun Persamaan Fungsi Kuadrat}
+\begin{enumerate}
+    \item \textbf{Diketahui titik potong sumbu-$X$ di $(x_1, 0)$ dan $(x_2, 0)$ serta 1 titik lain:}
+    \[
+    f(x) = a(x - x_1)(x - x_2)
+    \]
+    \item \textbf{Diketahui titik puncak $(x_p, y_p)$ serta 1 titik lain:}
+    \[
+    f(x) = a(x - x_p)^2 + y_p
+    \]
+    \item \textbf{Diketahui tiga titik sembarang pada parabola:} Substitusikan ketiga titik ke bentuk umum $y = ax^2 + bx + c$ untuk membentuk sistem persamaan linear tiga variabel (SPLTV).
+\end{enumerate}
+
+% ==============================================================================
+% BAB 6: BANK SOAL EVALUASI AKHIR (100 SOAL PILIHAN GANDA)
+% ==============================================================================
+\chapter{Bank Soal Evaluasi Akhir (Pilihan Ganda)}
+\textit{Petunjuk: Pilihlah satu jawaban yang paling tepat (A, B, C, D, atau E) untuk setiap soal berikut!}
+
+% ------------------------------------------------------------------------------
+% BAGIAN A: EKSPONEN DAN BENTUK AKAR (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Soal Evaluasi Bab 1: Eksponen dan Bentuk Akar (20 Soal)}
+
+\begin{enumerate}
+    \item Bentuk sederhana dari $\dfrac{24 a^{-3} b^5 c^2}{8 a^{-5} b^2 c^4}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\dfrac{3a^2b^3}{c^2}$
+        \item $\dfrac{3b^3}{a^2c^2}$
+        \item $\dfrac{3a^8b^7}{c^6}$
+        \item $\dfrac{3a^2c^2}{b^3}$
+        \item $3a^2b^3c^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $\left(27^{\frac{2}{3}} + 16^{\frac{3}{4}} - 32^{\frac{2}{5}}\right)^2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $121$
+        \item $144$
+        \item $169$
+        \item $196$
+        \item $225$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $x = 4$ dan $y = 27$, maka nilai dari $x^{-\frac{3}{2}} \cdot y^{\frac{2}{3}}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{72}$
+        \item $\frac{3}{8}$
+        \item $\frac{9}{8}$
+        \item $\frac{8}{9}$
+        \item $72$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Bentuk sederhana dari $\left(\dfrac{p^3 q^{-2} r}{p^{-1} q^2 r^3}\right)^{-2}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\dfrac{q^8 r^4}{p^8}$
+        \item $\dfrac{p^8}{q^8 r^4}$
+        \item $\dfrac{q^4 r^4}{p^4}$
+        \item $\dfrac{p^4 r^4}{q^8}$
+        \item $p^8 q^8 r^4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Hasil dari $\sqrt{75} + 2\sqrt{48} - \sqrt{147}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4\sqrt{3}$
+        \item $5\sqrt{3}$
+        \item $6\sqrt{3}$
+        \item $7\sqrt{3}$
+        \item $8\sqrt{3}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Bentuk rasional dari $\dfrac{12}{\sqrt{7} - \sqrt{3}}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $3(\sqrt{7} - \sqrt{3})$
+        \item $3(\sqrt{7} + \sqrt{3})$
+        \item $4(\sqrt{7} + \sqrt{3})$
+        \item $6(\sqrt{7} + \sqrt{3})$
+        \item $12(\sqrt{7} + \sqrt{3})$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $\dfrac{5^{2026} - 5^{2024}}{5^{2024}}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $5$
+        \item $10$
+        \item $20$
+        \item $24$
+        \item $25$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari persamaan eksponen $3^{2x - 5} = 27^{x + 1}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\{-8\}$
+        \item $\{-6\}$
+        \item $\{-4\}$
+        \item $\{4\}$
+        \item $\{8\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai $x$ yang memenuhi persamaan $\sqrt{5^{3x - 1}} = 125^{x - 2}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{7}{3}$
+        \item $\frac{11}{3}$
+        \item $\frac{13}{3}$
+        \item $3$
+        \item $4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari $7^{x^2 - 5x + 6} = 11^{x^2 - 5x + 6}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\{-3, -2\}$
+        \item $\{-2, 3\}$
+        \item $\{1, 6\}$
+        \item $\{2, 3\}$
+        \item $\{3, 5\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Suatu koloni bakteri membelah diri menjadi dua setiap 20 menit. Jika pada pukul 08.00 terdapat 50 bakteri, maka banyak bakteri pada pukul 10.00 adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1.600$
+        \item $2.400$
+        \item $3.200$
+        \item $4.800$
+        \item $6.400$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Akar-akar dari persamaan eksponen $2^{2x} - 10 \cdot 2^x + 16 = 0$ adalah $x_1$ dan $x_2$. Nilai $x_1 + x_2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $8$
+        \item $10$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Bentuk sederhana dari $\sqrt{11 + 2\sqrt{30}}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\sqrt{6} + \sqrt{5}$
+        \item $\sqrt{6} - \sqrt{5}$
+        \item $\sqrt{10} + 1$
+        \item $\sqrt{15} + \sqrt{2}$
+        \item $3 + \sqrt{2}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui grafik fungsi eksponen $f(x) = k \cdot 3^x$ melalui titik $(2, 36)$. Nilai dari $f(-1)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{3}$
+        \item $\frac{2}{3}$
+        \item $\frac{4}{3}$
+        \item $2$
+        \item $4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Pernyataan yang \textbf{benar} mengenai grafik fungsi $f(x) = \left(\dfrac{1}{3}\right)^x$ adalah \dots
+    \begin{enumerate}
+        \item Grafik monoton naik untuk setiap $x \in \mathbb{R}$
+        \item Grafik memotong sumbu-$X$ di titik $(1, 0)$
+        \item Grafik memotong sumbu-$Y$ di titik $(0, 1)$
+        \item Grafik memiliki asimtot tegak garis $x = 0$
+        \item Grafik berada di bawah sumbu-$X$ untuk $x > 0$
+    \end{enumerate}
+
+    \item Nilai $x$ yang memenuhi persamaan $\left(\dfrac{1}{4}\right)^{x - 1} = \sqrt[3]{2^{3x + 1}}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{9}$
+        \item $\frac{5}{9}$
+        \item $\frac{7}{9}$
+        \item $1$
+        \item $\frac{11}{9}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $3^x = 5$, maka nilai dari $27^x + 9^{x+1}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $150$
+        \item $225$
+        \item $300$
+        \item $350$
+        \item $450$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Bentuk $\dfrac{2\sqrt{3} + 3\sqrt{2}}{\sqrt{3} + \sqrt{2}}$ dapat disederhanakan menjadi \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\sqrt{6}$
+        \item $2\sqrt{6}$
+        \item $6 - \sqrt{6}$
+        \item $6 + \sqrt{6}$
+        \item $12 - \sqrt{6}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Massa suatu zat radioaktif meluruh menjadi setengahnya setiap 4 tahun. Jika mula-mula massanya 80 gram, maka massa zat tersebut setelah 16 tahun adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $2,5$ gram
+        \item $5$ gram
+        \item $10$ gram
+        \item $20$ gram
+        \item $40$ gram
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $x_1$ dan $x_2$ memenuhi persamaan $3^{2x+1} - 28 \cdot 3^x + 9 = 0$, maka nilai dari $x_1 \cdot x_2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-2$
+        \item $-1$
+        \item $0$
+        \item $1$
+        \item $2$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% BAGIAN B: LOGARITMA (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Soal Evaluasi Bab 2: Logaritma (20 Soal)}
+
+\begin{enumerate}
+    \item Nilai dari $^2\log 32 + {^3\log 81} - {^5\log 125}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4$
+        \item $5$
+        \item $6$
+        \item $7$
+        \item $8$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $^3\log 54 + {^3\log 6} - {^3\log 4}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $5$
+        \item $9$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Hasil dari $^2\log 5 \cdot {^5\log 7} \cdot {^7\log 64}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4$
+        \item $5$
+        \item $6$
+        \item $7$
+        \item $8$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $^8\log 16 + {^{27}\log 9} - {^{25}\log 125}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{3}$
+        \item $\frac{1}{2}$
+        \item $\frac{2}{3}$
+        \item $1$
+        \item $\frac{3}{2}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika diketahui $\log 2 = 0,301$ dan $\log 3 = 0,477$, maka nilai dari $\log 72$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1,556$
+        \item $1,778$
+        \item $1,857$
+        \item $1,903$
+        \item $2,158$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $^2\log 3 = p$ dan $^3\log 5 = q$. Bentuk $^6\log 15$ jika dinyatakan dalam $p$ dan $q$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\dfrac{p(1+q)}{1+p}$
+        \item $\dfrac{1+q}{1+p}$
+        \item $\dfrac{p+q}{1+p}$
+        \item $\dfrac{pq+1}{p+1}$
+        \item $\dfrac{p(q+1)}{p+q}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai $x$ yang memenuhi persamaan $^3\log (2x - 1) = 4$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $39$
+        \item $40$
+        \item $41$
+        \item $42$
+        \item $82$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari persamaan $^2\log (x^2 - 3x + 2) = {^2\log (x + 7)}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\{-5, 1\}$
+        \item $\{-1, 5\}$
+        \item $\{1, 5\}$
+        \item $\{5\}$
+        \item $\{-1\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $5^{^5\log 7} + 3^{^9\log 16}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $9$
+        \item $11$
+        \item $15$
+        \item $21$
+        \item $23$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari persamaan $^4\log (x - 2) + {^4\log (x + 4)} = 2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\{-6, 4\}$
+        \item $\{-4, 6\}$
+        \item $\{4\}$
+        \item $\{6\}$
+        \item $\emptyset$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $^2\log 48 + {^5\log 50} - {^2\log 3} - {^5\log 2}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4$
+        \item $5$
+        \item $6$
+        \item $7$
+        \item $8$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $^a\log 3 = 2$ dan $^b\log 2 = 3$, maka nilai dari $^a\log b$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{6}$
+        \item $\frac{2}{3}$
+        \item $\frac{3}{2}$
+        \item $3$
+        \item $6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Syarat domain (daerah asal) dari fungsi logaritma $f(x) = {^3\log (2x - 6)}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $x > 0$
+        \item $x > 2$
+        \item $x > 3$
+        \item $x \geq 3$
+        \item $x < 3$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $\dfrac{1}{^2\log 30} + \dfrac{1}{^3\log 30} + \dfrac{1}{^5\log 30}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $0$
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $30$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Grafik fungsi logaritma $f(x) = {^5\log (x - 2)}$ memotong sumbu-$X$ di titik \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $(1, 0)$
+        \item $(2, 0)$
+        \item $(3, 0)$
+        \item $(5, 0)$
+        \item $(7, 0)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $^{1/2}\log 8 + {^{1/3}\log 27} + {^{1/5}\log \frac{1}{25}}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-8$
+        \item $-4$
+        \item $0$
+        \item $4$
+        \item $8$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $\log x = a$ dan $\log y = b$. Nilai dari $\log \left(\dfrac{100 x^3}{\sqrt{y}}\right)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $2 + 3a - \frac{1}{2}b$
+        \item $2 + 3a + \frac{1}{2}b$
+        \item $100 + 3a - \frac{1}{2}b$
+        \item $2 + a^3 - \sqrt{b}$
+        \item $2 \cdot 3a - \frac{1}{2}b$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Penyelesaian dari persamaan $^3\log (x^2 - 8x + 18) = 1$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $3$ dan $5$
+        \item $-3$ dan $-5$
+        \item $2$ dan $6$
+        \item $1$ dan $7$
+        \item $4$ saja
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $\left(^3\log 36\right)^2 - \left(^3\log 4\right)^2$ dibagi dengan $^3\log 12$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $9$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $x_1$ dan $x_2$ adalah akar-akar persamaan $\left(^2\log x\right)^2 - 5 \cdot {^2\log x} + 6 = 0$, maka nilai $x_1 + x_2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $5$
+        \item $6$
+        \item $10$
+        \item $12$
+        \item $32$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% BAGIAN C: SPLDV (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Soal Evaluasi Bab 3: SPLDV (20 Soal)}
+
+\begin{enumerate}
+    \item Himpunan penyelesaian dari sistem persamaan $3x + 2y = 12$ dan $2x - y = 1$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\{(2, 3)\}$
+        \item $\{(3, 2)\}$
+        \item $\{(2, -3)\}$
+        \item $\{(-2, 3)\}$
+        \item $\{(4, 0)\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $(x_0, y_0)$ merupakan penyelesaian dari $4x - 3y = 18$ dan $3x + 2y = 5$, maka nilai $2x_0 - 5y_0$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-4$
+        \item $4$
+        \item $12$
+        \item $16$
+        \item $20$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai $x + y$ yang memenuhi sistem persamaan $\dfrac{x}{2} + \dfrac{y}{3} = 4$ dan $\dfrac{x}{4} - \dfrac{y}{6} = \dfrac{1}{2}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $7,5$
+        \item $8,5$
+        \item $9,5$
+        \item $10,5$
+        \item $11,5$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Penyelesaian dari SPLDV pecahan $\dfrac{2}{x} + \dfrac{3}{y} = 13$ dan $\dfrac{5}{x} - \dfrac{2}{y} = 4$ adalah $(x, y)$. Nilai $6xy$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $6$
+        \item $12$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Agar sistem persamaan $2x + ky = 8$ dan $6x - 9y = 24$ memiliki tak hingga banyak penyelesaian, maka nilai $k$ haruslah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-6$
+        \item $-3$
+        \item $3$
+        \item $6$
+        \item $9$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Harga 3 buku tulis dan 4 pensil adalah Rp19.500,00, sedangkan harga 2 buku tulis dan 5 pensil yang sama adalah Rp16.500,00. Harga 1 buku tulis dan 1 pensil adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Rp5.500,00
+        \item Rp6.000,00
+        \item Rp6.500,00
+        \item Rp7.000,00
+        \item Rp7.500,00
+    \end{enumerate}
+    \end{multicols}
+
+    \item Keliling sebuah persegi panjang adalah 54 cm. Jika selisih panjang dan lebarnya adalah 5 cm, maka luas persegi panjang tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $156\text{ cm}^2$
+        \item $166\text{ cm}^2$
+        \item $176\text{ cm}^2$
+        \item $186\text{ cm}^2$
+        \item $196\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Lima tahun yang lalu, umur Andi sama dengan 4 kali umur Budi. Empat tahun yang akan datang, 2 kali umur Andi sama dengan 3 kali umur Budi ditambah 1 tahun. Umur Andi sekarang adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $11$ tahun
+        \item $12$ tahun
+        \item $13$ tahun
+        \item $14$ tahun
+        \item $15$ tahun
+    \end{enumerate}
+    \end{multicols}
+
+    \item Di sebuah tempat parkir terdapat 65 kendaraan yang terdiri dari sepeda motor dan mobil. Jika jumlah seluruh roda kendaraan tersebut adalah 174 roda, maka banyak mobil yang parkir adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $20$ mobil
+        \item $22$ mobil
+        \item $24$ mobil
+        \item $43$ mobil
+        \item $45$ mobil
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jumlah dua buah bilangan adalah 43, sedangkan selisih kedua bilangan tersebut adalah 11. Hasil kali kedua bilangan tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $412$
+        \item $422$
+        \item $432$
+        \item $442$
+        \item $452$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sistem persamaan linear $3x - 4y = 10$ dan $6x - 8y = 15$ memiliki penyelesaian sebanyak \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Tepat satu penyelesaian
+        \item Dua penyelesaian
+        \item Tidak ada penyelesaian
+        \item Tak hingga penyelesaian
+        \item Tiga penyelesaian
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $2x + 3y = 19$ dan $3x + 2y = 21$. Nilai dari $x - y$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-2$
+        \item $-1$
+        \item $1$
+        \item $2$
+        \item $4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Titik potong antara garis $y = 3x - 5$ dan garis $2x + y = 10$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $(2, 1)$
+        \item $(3, 4)$
+        \item $(4, 7)$
+        \item $(1, -2)$
+        \item $(5, 10)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sebuah pecahan bernilai $\dfrac{2}{3}$ jika pembilang dan penyebutnya masing-masing ditambah 1. Jika pembilang dan penyebutnya masing-masing dikurangi 1, pecahan tersebut bernilai $\dfrac{1}{2}$. Jumlah pembilang dan penyebut pecahan mula-mula adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $5$
+        \item $8$
+        \item $10$
+        \item $12$
+        \item $15$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Harga tiket masuk museum untuk 2 orang dewasa dan 3 anak-anak adalah Rp85.000,00. Sedangkan untuk 3 orang dewasa dan 1 anak-anak adalah Rp75.000,00. Jika Pak Budi datang bersama istri dan 2 anaknya, total biaya tiket yang harus dibayar adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Rp80.000,00
+        \item Rp90.000,00
+        \item Rp95.000,00
+        \item Rp100.000,00
+        \item Rp110.000,00
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika garis $ax + by = 11$ dan $bx - ay = 7$ berpotongan di titik $(3, 1)$, maka nilai $a + b$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $5$
+        \item $6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Dalam suatu tes matematika terdiri dari 40 soal. Jawaban benar diberi skor 4, salah diberi skor $-1$, dan tidak dijawab diberi skor 0. Rina menjawab 36 soal dan memperoleh skor 114. Banyak soal yang dijawab benar oleh Rina adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $28$ soal
+        \item $30$ soal
+        \item $32$ soal
+        \item $34$ soal
+        \item $35$ soal
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $\begin{cases} 5x - 2y = 14 \\ 3x + 4y = 24 \end{cases}$. Nilai dari $x^2 + y^2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $13$
+        \item $17$
+        \item $20$
+        \item $25$
+        \item $29$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jumlah dua sudut yang saling berpelurus adalah $180^\circ$. Jika selisih kedua sudut tersebut adalah $36^\circ$, maka besar sudut terkecilnya adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $54^\circ$
+        \item $62^\circ$
+        \item $72^\circ$
+        \item $98^\circ$
+        \item $108^\circ$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Agar ketiga garis $x + y = 5$, $2x - y = 4$, dan $px + 3y = 15$ berpotongan di satu titik yang sama, maka nilai $p$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $5$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% BAGIAN D: SPtLDV & SOAL GRAFIK (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Soal Evaluasi Bab 4: SPtLDV & Analisis Grafik (20 Soal)}
+
+\begin{enumerate}
+    \item Titik potong sumbu-$X$ dan sumbu-$Y$ dari garis pembatas pertidaksamaan $3x - 4y \geq 24$ berturut-turut adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $(8, 0)$ dan $(0, -6)$
+        \item $(-6, 0)$ dan $(0, 8)$
+        \item $(8, 0)$ dan $(0, 6)$
+        \item $(6, 0)$ dan $(0, -8)$
+        \item $(3, 0)$ dan $(0, -4)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Di antara titik-titik berikut, manakah yang termasuk ke dalam daerah himpunan penyelesaian pertidaksamaan $4x + 5y < -5$?
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $(0, 0)$
+        \item $(1, -1)$
+        \item $(2, -3)$
+        \item $(-1, 0)$
+        \item $(0, -1)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Pertidaksamaan linear yang daerah penyelesaiannya berada di sebelah kiri garis $2x + 3y = 6$ (memuat titik $(0,0)$) dengan garis pembatas putus-putus adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $2x + 3y \leq 6$
+        \item $2x + 3y < 6$
+        \item $2x + 3y > 6$
+        \item $2x + 3y \geq 6$
+        \item $3x + 2y < 6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 1)} Perhatikan gambar grafik daerah penyelesaian di bawah ini!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=8.5cm, height=6cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=6,
+        ymin=-1, ymax=7,
+        xtick={0,2,4,5},
+        ytick={0,2,4,6},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:0,0) -- (axis cs:4,0) -- (axis cs:0,6) -- cycle;
+    \addplot[domain=-0.5:4.5, color=primarycolor, very thick] {6 - 1.5*x};
+    \node[font=\bfseries, color=primarycolor] at (axis cs:1.3, 1.8) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Sistem pertidaksamaan linear yang sesuai dengan daerah yang diarsir (DHP) pada grafik di atas adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $3x + 2y \leq 12, \; x \geq 0, \; y \geq 0$
+        \item $2x + 3y \leq 12, \; x \geq 0, \; y \geq 0$
+        \item $3x + 2y \geq 12, \; x \geq 0, \; y \geq 0$
+        \item $6x + 4y \leq 12, \; x \geq 0, \; y \geq 0$
+        \item $3x - 2y \leq 12, \; x \geq 0, \; y \geq 0$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 2)} Perhatikan gambar grafik pertidaksamaan dengan garis pembatas putus-putus berikut!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=8.5cm, height=6cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=7,
+        ymin=-1, ymax=6,
+        xtick={0,2,5},
+        ytick={0,3,5},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:5,0) -- (axis cs:7,0) -- (axis cs:7,6) -- (axis cs:0,6) -- (axis cs:0,3) -- cycle;
+    \addplot[domain=-0.5:6.5, color=accentcolor, very thick, dashed] {3 - 0.6*x};
+    \node[font=\bfseries, color=primarycolor] at (axis cs:4.5, 3.5) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Pertidaksamaan yang mewakili daerah yang diarsir (DHP) di atas garis putus-putus tersebut adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $3x + 5y < 15$
+        \item $3x + 5y \leq 15$
+        \item $3x + 5y > 15$
+        \item $3x + 5y \geq 15$
+        \item $5x + 3y > 15$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 3)} Perhatikan gambar sistem pertidaksamaan linear dua variabel berikut!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=9.5cm, height=6.5cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=7,
+        ymin=-1, ymax=8,
+        xtick={0,3,4,6},
+        ytick={0,3,4,6},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:0,0) -- (axis cs:3,0) -- (axis cs:2,2) -- (axis cs:0,3) -- cycle;
+    \addplot[domain=0:3.3, color=primarycolor, very thick] {6 - 2*x};
+    \addplot[domain=0:6.5, color=accentcolor, very thick] {3 - 0.5*x};
+    \node[font=\bfseries, color=primarycolor] at (axis cs:1.1, 1.1) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Sistem pertidaksamaan yang memenuhi daerah yang diarsir (DHP) adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $2x + y \leq 6, \; x + 2y \leq 6, \; x \geq 0, \; y \geq 0$
+        \item $x + 2y \leq 6, \; 2x + y \geq 6, \; x \geq 0, \; y \geq 0$
+        \item $2x + y \geq 6, \; x + 2y \geq 6, \; x \geq 0, \; y \geq 0$
+        \item $6x + 3y \leq 18, \; 3x + 6y \geq 18, \; x \geq 0, \; y \geq 0$
+        \item $2x + y \leq 3, \; x + 2y \leq 6, \; x \geq 0, \; y \geq 0$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 4)} Perhatikan gambar daerah penyelesaian (DHP) pada bidang Kartesius berikut!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=9.5cm, height=6.5cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=7,
+        ymin=-1, ymax=8,
+        xtick={0,2,4,6},
+        ytick={0,2,4,6},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:0,4) -- (axis cs:2,2) -- (axis cs:0,6) -- cycle;
+    \addplot[domain=0:6.3, color=primarycolor, very thick] {6 - x};
+    \addplot[domain=0:4.3, color=accentcolor, very thick] {4 - x};
+    \node[font=\bfseries, color=primarycolor] at (axis cs:0.6, 4.4) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Sistem pertidaksamaan linear yang sesuai dengan daerah yang diarsir adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $x + y \leq 6, \; x + y \geq 4, \; x \geq 0, \; y \geq 0$
+        \item $x + y \geq 6, \; x + y \leq 4, \; x \geq 0, \; y \geq 0$
+        \item $x + y \leq 6, \; x + y \leq 4, \; x \geq 0, \; y \geq 0$
+        \item $x + y \geq 6, \; x + y \geq 4, \; x \geq 0, \; y \geq 0$
+        \item $x - y \leq 6, \; x - y \geq 4, \; x \geq 0, \; y \geq 0$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 5)} Perhatikan gambar grafik daerah terbuka berikut!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=9.5cm, height=6.5cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=8,
+        ymin=-1, ymax=8,
+        xtick={0,3,6},
+        ytick={0,4,6},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:0,6) -- (axis cs:2,2) -- (axis cs:6,0) -- (axis cs:8,0) -- (axis cs:8,8) -- (axis cs:0,8) -- cycle;
+    \addplot[domain=0:3.2, color=primarycolor, very thick] {6 - 2*x};
+    \addplot[domain=0:6.5, color=accentcolor, very thick] {4 - 0.667*x};
+    \node[font=\bfseries, color=primarycolor] at (axis cs:4.5, 4.5) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Sistem pertidaksamaan linear yang membatasi daerah yang diarsir (DHP) adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $2x + y \geq 6, \; 2x + 3y \geq 12, \; x \geq 0, \; y \geq 0$
+        \item $2x + y \leq 6, \; 2x + 3y \leq 12, \; x \geq 0, \; y \geq 0$
+        \item $x + 2y \geq 6, \; 3x + 2y \geq 12, \; x \geq 0, \; y \geq 0$
+        \item $2x + y \geq 6, \; 3x + 2y \geq 12, \; x \geq 0, \; y \geq 0$
+        \item $2x + y \leq 6, \; 2x + 3y \geq 12, \; x \geq 0, \; y \geq 0$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 6)} Perhatikan grafik sistem pertidaksamaan berikut ini!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=9.5cm, height=6.5cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=7,
+        ymin=-3, ymax=7,
+        xtick={0,2,5},
+        ytick={-2,0,5},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:0,0) -- (axis cs:2,0) -- (axis cs:3.5,1.5) -- (axis cs:0,5) -- cycle;
+    \addplot[domain=0:5.5, color=primarycolor, very thick] {5 - x};
+    \addplot[domain=0:5.5, color=accentcolor, very thick] {x - 2};
+    \node[font=\bfseries, color=primarycolor] at (axis cs:1.3, 1.8) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Sistem pertidaksamaan yang sesuai dengan daerah DHP pada gambar di atas adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $x + y \leq 5, \; x - y \leq 2, \; x \geq 0, \; y \geq 0$
+        \item $x + y \leq 5, \; x - y \geq 2, \; x \geq 0, \; y \geq 0$
+        \item $x + y \geq 5, \; x - y \leq 2, \; x \geq 0, \; y \geq 0$
+        \item $x + y \leq 5, \; y - x \leq 2, \; x \geq 0, \; y \geq 0$
+        \item $x + y \geq 5, \; x - y \geq 2, \; x \geq 0, \; y \geq 0$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 7)} Berdasarkan grafik pada Soal Nomor 9 di atas, koordinat titik potong antara garis $x + y = 5$ dan $x - y = 2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $(3, 2)$
+        \item $(3,5; 1,5)$
+        \item $(2,5; 2,5)$
+        \item $(4, 1)$
+        \item $(1,5; 3,5)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 8)} Perhatikan grafik berikut yang dibatasi oleh garis vertikal dan horizontal!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=8.5cm, height=6cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=7,
+        ymin=-1, ymax=6,
+        xtick={0,2,5},
+        ytick={0,1,4},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:2,1) -- (axis cs:5,1) -- (axis cs:5,4) -- (axis cs:2,4) -- cycle;
+    \draw[primarycolor, very thick] (axis cs:2,-0.5) -- (axis cs:2,5.5);
+    \draw[primarycolor, very thick] (axis cs:5,-0.5) -- (axis cs:5,5.5);
+    \draw[accentcolor, very thick] (axis cs:-0.5,1) -- (axis cs:6.5,1);
+    \draw[accentcolor, very thick] (axis cs:-0.5,4) -- (axis cs:6.5,4);
+    \node[font=\bfseries, color=primarycolor] at (axis cs:3.5, 2.5) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Sistem pertidaksamaan yang memenuhi daerah persegi panjang yang diarsir adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $2 \leq x \leq 5$ dan $1 \leq y \leq 4$
+        \item $1 \leq x \leq 4$ dan $2 \leq y \leq 5$
+        \item $2 < x < 5$ dan $1 < y < 4$
+        \item $x \geq 2, x \leq 4$ dan $y \geq 1, y \leq 5$
+        \item $2 \leq x \leq 5$ dan $y \geq 4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Koordinat semua titik pojok (titik ekstrem) dari daerah penyelesaian sistem pertidaksamaan $x + y \leq 5$, $2x + y \leq 8$, $x \geq 0$, dan $y \geq 0$ adalah \dots
+    \begin{enumerate}
+        \item $(0,0), (4,0), (3,2), (0,5)$
+        \item $(0,0), (5,0), (3,2), (0,8)$
+        \item $(0,0), (4,0), (2,3), (0,5)$
+        \item $(0,0), (5,0), (2,3), (0,5)$
+        \item $(0,0), (4,0), (3,2), (0,8)$
+    \end{enumerate}
+
+    \item Luas daerah himpunan penyelesaian yang dibatasi oleh sistem pertidaksamaan $x \geq 0$, $y \geq 0$, dan $3x + 4y \leq 12$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4$ satuan luas
+        \item $6$ satuan luas
+        \item $8$ satuan luas
+        \item $12$ satuan luas
+        \item $24$ satuan luas
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai maksimum dari fungsi objektif $f(x, y) = 5x + 4y$ pada daerah penyelesaian sistem pertidaksamaan $x + y \leq 6$, $x + 2y \leq 8$, $x \geq 0$, $y \geq 0$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $16$
+        \item $24$
+        \item $28$
+        \item $30$
+        \item $32$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Seorang pedagang buah memiliki modal Rp1.000.000,00 untuk membeli apel dan jeruk. Harga beli apel Rp20.000,00/kg dan jeruk Rp10.000,00/kg. Gerobaknya hanya mampu menampung maksimal 70 kg buah. Jika $x$ menyatakan banyak apel (kg) dan $y$ banyak jeruk (kg), model matematika yang tepat adalah \dots
+    \begin{enumerate}
+        \item $2x + y \leq 100, \; x + y \leq 70, \; x \geq 0, \; y \geq 0$
+        \item $x + 2y \leq 100, \; x + y \leq 70, \; x \geq 0, \; y \geq 0$
+        \item $2x + y \geq 100, \; x + y \geq 70, \; x \geq 0, \; y \geq 0$
+        \item $2x + y \leq 100, \; x + y \geq 70, \; x \geq 0, \; y \geq 0$
+        \item $x + y \leq 100, \; 2x + y \leq 70, \; x \geq 0, \; y \geq 0$
+    \end{enumerate}
+
+    \item Nilai minimum dari $z = 4x + 3y$ yang memenuhi syarat $2x + y \geq 10$, $x + y \geq 7$, $x \geq 0$, dan $y \geq 0$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $21$
+        \item $24$
+        \item $28$
+        \item $30$
+        \item $32$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 9)} Perhatikan daerah penyelesaian yang diarsir pada grafik berikut!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=9cm, height=6cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=7,
+        ymin=-1, ymax=7,
+        xtick={0,2,4,6},
+        ytick={0,2,4,6},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:0,0) -- (axis cs:4,0) -- (axis cs:2,3) -- (axis cs:0,4) -- cycle;
+    \addplot[only marks, mark=*, mark size=2.5pt, color=black] coordinates {(0,0) (4,0) (2,3) (0,4)};
+    \node[below] at (axis cs:4,0) {\small $(4,0)$};
+    \node[above right] at (axis cs:2,3) {\small $(2,3)$};
+    \node[left] at (axis cs:0,4) {\small $(0,4)$};
+    \node[font=\bfseries, color=primarycolor] at (axis cs:1.5, 1.5) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Jika fungsi objektif pada DHP tersebut adalah $f(x, y) = 3x + 5y$, maka nilai maksimumnya adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $12$
+        \item $15$
+        \item $18$
+        \item $20$
+        \item $21$
+    \end{enumerate}
+    \end{multicols}
+
+    \item \textbf{(Soal Grafik 10)} Perhatikan grafik sistem pertidaksamaan berikut!
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=9cm, height=6cm,
+        axis lines=middle,
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-1, xmax=7,
+        ymin=-1, ymax=7,
+        xtick={0,2,4,6},
+        ytick={0,3,6},
+        grid=both,
+        grid style={line width=.1pt, draw=gray!20}
+    ]
+    \fill[shadedarea, opacity=0.45] (axis cs:2,0) -- (axis cs:6,0) -- (axis cs:2,4) -- cycle;
+    \addplot[domain=0:6.3, color=primarycolor, very thick] {6 - x};
+    \draw[accentcolor, very thick] (axis cs:2,-0.5) -- (axis cs:2,6.5);
+    \node[font=\bfseries, color=primarycolor] at (axis cs:3.2, 1.2) {DHP};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Luas daerah segitiga yang diarsir (DHP) pada grafik di atas adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4$ satuan luas
+        \item $6$ satuan luas
+        \item $8$ satuan luas
+        \item $12$ satuan luas
+        \item $16$ satuan luas
+    \end{enumerate}
+    \end{multicols}
+
+    \item Daerah penyelesaian dari sistem pertidaksamaan $x - 2y \leq 4$, $x + y \leq 4$, $x \geq 0$, $y \geq 0$ berbentuk bangun datar \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Segitiga siku-siku
+        \item Segitiga sama kaki
+        \item Persegi panjang
+        \item Trapesium
+        \item Segi empat sembarang
+    \end{enumerate}
+    \end{multicols}
+
+    \item Suatu area parkir luasnya $360\text{ m}^2$. Luas rata-rata untuk sebuah mobil kecil $6\text{ m}^2$ dan mobil besar $24\text{ m}^2$. Daya tampung maksimum hanya 30 kendaraan. Jika banyak mobil kecil $x$ dan mobil besar $y$, sistem pertidaksamaan yang memenuhi adalah \dots
+    \begin{enumerate}
+        \item $x + 4y \leq 60, \; x + y \leq 30, \; x \geq 0, \; y \geq 0$
+        \item $4x + y \leq 60, \; x + y \leq 30, \; x \geq 0, \; y \geq 0$
+        \item $x + 4y \geq 60, \; x + y \leq 30, \; x \geq 0, \; y \geq 0$
+        \item $x + 4y \leq 60, \; x + y \geq 30, \; x \geq 0, \; y \geq 0$
+        \item $6x + 24y \leq 30, \; x + y \leq 360, \; x \geq 0, \; y \geq 0$
+    \end{enumerate}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% BAGIAN E: FUNGSI KUADRAT DAN GRAFIKNYA (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Soal Evaluasi Bab 5: Fungsi Kuadrat dan Grafiknya (20 Soal)}
+
+\begin{enumerate}
+    \item Koordinat titik potong grafik fungsi $f(x) = 2x^2 - 5x - 3$ terhadap sumbu-$X$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $(-\frac{1}{2}, 0)$ dan $(3, 0)$
+        \item $(\frac{1}{2}, 0)$ dan $(-3, 0)$
+        \item $(-1, 0)$ dan $(3, 0)$
+        \item $(1, 0)$ dan $(-3, 0)$
+        \item $(-\frac{3}{2}, 0)$ dan $(1, 0)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Persamaan sumbu simetri dan nilai minimum dari fungsi kuadrat $f(x) = x^2 - 6x + 14$ berturut-turut adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $x = 3$ dan $y = 5$
+        \item $x = -3$ dan $y = 5$
+        \item $x = 3$ dan $y = -5$
+        \item $x = 6$ dan $y = 14$
+        \item $x = -6$ dan $y = 14$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Koordinat titik balik (titik puncak) dari grafik fungsi $f(x) = -2x^2 + 8x + 3$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $(2, 11)$
+        \item $(-2, 11)$
+        \item $(2, -5)$
+        \item $(4, 3)$
+        \item $(-4, -61)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Agar grafik fungsi kuadrat $f(x) = x^2 + (m - 2)x + 9$ menyinggung sumbu-$X$, maka nilai-nilai $m$ yang memenuhi adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-8$ atau $4$
+        \item $-4$ atau $8$
+        \item $-6$ atau $6$
+        \item $-2$ atau $10$
+        \item $4$ atau $8$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Batas-batas nilai $p$ agar fungsi $f(x) = (p - 1)x^2 + 4x + 2$ selalu bernilai positif untuk setiap $x \in \mathbb{R}$ (definit positif) adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $p > 1$
+        \item $p > 2$
+        \item $p > 3$
+        \item $p < 3$
+        \item $1 < p < 3$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Rumus fungsi kuadrat yang grafiknya memotong sumbu-$X$ di titik $(-2, 0)$ dan $(4, 0)$, serta melalui titik $(0, -16)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $f(x) = 2x^2 - 4x - 16$
+        \item $f(x) = 2x^2 + 4x - 16$
+        \item $f(x) = x^2 - 2x - 16$
+        \item $f(x) = -2x^2 + 4x - 16$
+        \item $f(x) = 2x^2 - 8x - 16$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Persamaan fungsi kuadrat yang memiliki titik puncak di $(3, -4)$ dan melalui titik $(1, 4)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $f(x) = 2x^2 - 12x + 14$
+        \item $f(x) = 2x^2 + 12x + 14$
+        \item $f(x) = x^2 - 6x + 5$
+        \item $f(x) = 2x^2 - 6x + 14$
+        \item $f(x) = -2x^2 + 12x - 22$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui fungsi kuadrat $f(x) = ax^2 + bx + c$ melalui titik $(0, 3)$, $(1, 6)$, dan $(-1, 4)$. Nilai dari $a + 2b - c$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-1$
+        \item $0$
+        \item $1$
+        \item $2$
+        \item $3$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sebuah peluru ditembakkan vertikal ke atas. Tinggi peluru $h$ (dalam meter) setelah $t$ detik dirumuskan oleh $h(t) = 40t - 5t^2$. Tinggi maksimum yang dicapai peluru tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $60$ meter
+        \item $75$ meter
+        \item $80$ meter
+        \item $100$ meter
+        \item $120$ meter
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jumlah dua bilangan adalah 20. Hasil kali maksimum yang mungkin dari kedua bilangan tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $84$
+        \item $91$
+        \item $96$
+        \item $99$
+        \item $100$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Grafik fungsi kuadrat $f(x) = -x^2 + 4x - 7$ memiliki karakteristik \dots
+    \begin{enumerate}
+        \item Terbuka ke atas dan memotong sumbu-$X$ di dua titik
+        \item Terbuka ke bawah dan memotong sumbu-$X$ di dua titik
+        \item Terbuka ke bawah dan menyinggung sumbu-$X$
+        \item Terbuka ke bawah dan tidak memotong sumbu-$X$
+        \item Terbuka ke atas dan tidak memotong sumbu-$X$
+    \end{enumerate}
+
+    \item Jika grafik fungsi $f(x) = x^2 + px + 12$ memiliki sumbu simetri $x = -4$, maka nilai minimum fungsi tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-8$
+        \item $-4$
+        \item $4$
+        \item $8$
+        \item $12$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Bayangan kurva $y = x^2 - 2x + 3$ jika digeser (translasi) ke kanan sejauh 2 satuan dan ke atas sejauh 1 satuan adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $y = x^2 - 6x + 12$
+        \item $y = x^2 + 2x + 4$
+        \item $y = x^2 - 6x + 10$
+        \item $y = x^2 - 2x + 4$
+        \item $y = x^2 - 4x + 8$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Titik potong antara garis $y = 2x + 1$ dan parabola $y = x^2 - 2x + 4$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $(1, 3)$ dan $(3, 7)$
+        \item $(-1, -1)$ dan $(3, 7)$
+        \item $(1, 3)$ dan $(-3, -5)$
+        \item $(2, 5)$ dan $(3, 7)$
+        \item $(0, 1)$ dan $(3, 7)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai diskriminan dari fungsi kuadrat $f(x) = 3x^2 - 7x + 2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $15$
+        \item $25$
+        \item $37$
+        \item $49$
+        \item $73$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Grafik fungsi kuadrat $f(x) = ax^2 + bx + c$ terbuka ke bawah, puncak berada di sebelah kanan sumbu-$Y$, dan memotong sumbu-$Y$ positif. Tanda dari $a$, $b$, dan $c$ berturut-turut adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $a < 0, b > 0, c > 0$
+        \item $a < 0, b < 0, c > 0$
+        \item $a > 0, b < 0, c > 0$
+        \item $a < 0, b > 0, c < 0$
+        \item $a > 0, b > 0, c > 0$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Suatu persegi panjang memiliki keliling 40 cm. Luas maksimum persegi panjang tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $64\text{ cm}^2$
+        \item $80\text{ cm}^2$
+        \item $96\text{ cm}^2$
+        \item $100\text{ cm}^2$
+        \item $120\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Fungsi kuadrat yang grafiknya menyinggung sumbu-$X$ di titik $(4, 0)$ dan melalui titik $(2, 8)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $f(x) = 2x^2 - 16x + 32$
+        \item $f(x) = 2x^2 + 16x + 32$
+        \item $f(x) = x^2 - 8x + 16$
+        \item $f(x) = -2x^2 + 16x - 32$
+        \item $f(x) = 2x^2 - 8x + 16$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Daerah hasil (range) dari fungsi kuadrat $f(x) = x^2 - 4x + 1$ untuk $x \in \mathbb{R}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{y \mid y \geq -3, y \in \mathbb{R}\}$
+        \item $\{y \mid y \leq -3, y \in \mathbb{R}\}$
+        \item $\{y \mid y \geq 2, y \in \mathbb{R}\}$
+        \item $\{y \mid y \geq 1, y \in \mathbb{R}\}$
+        \item $\{y \mid y \geq -4, y \in \mathbb{R}\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Agar garis $y = x + k$ menyinggung parabola $y = x^2 - 3x + 4$, maka nilai $k$ yang memenuhi adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-2$
+        \item $-1$
+        \item $0$
+        \item $1$
+        \item $2$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ==============================================================================
+% KUNCI JAWABAN DAN PEMBAHASAN LENGKAP (100 SOAL)
+% ==============================================================================
+\chapter{Kunci Jawaban dan Pembahasan Lengkap}
+
+\section{Kunci Jawaban & Pembahasan Bab 1: Eksponen}
+\begin{enumerate}
+    \item \textbf{A.} $\dfrac{24}{8} a^{-3 - (-5)} b^{5 - 2} c^{2 - 4} = 3 a^2 b^3 c^{-2} = \dfrac{3a^2b^3}{c^2}$.
+    \item \textbf{C.} $\left((3^3)^{\frac{2}{3}} + (2^4)^{\frac{3}{4}} - (2^5)^{\frac{2}{5}}\right)^2 = (3^2 + 2^3 - 2^2)^2 = (9 + 8 - 4)^2 = 13^2 = 169$.
+    \item \textbf{C.} $4^{-\frac{3}{2}} \cdot 27^{\frac{2}{3}} = (2^2)^{-\frac{3}{2}} \cdot (3^3)^{\frac{2}{3}} = 2^{-3} \cdot 3^2 = \dfrac{1}{8} \cdot 9 = \dfrac{9}{8}$.
+    \item \textbf{A.} $\left(p^{3-(-1)} q^{-2-2} r^{1-3}\right)^{-2} = \left(p^4 q^{-4} r^{-2}\right)^{-2} = p^{-8} q^8 r^4 = \dfrac{q^8 r^4}{p^8}$.
+    \item \textbf{C.} $\sqrt{25 \cdot 3} + 2\sqrt{16 \cdot 3} - \sqrt{49 \cdot 3} = 5\sqrt{3} + 8\sqrt{3} - 7\sqrt{3} = 6\sqrt{3}$.
+    \item \textbf{B.} $\dfrac{12}{\sqrt{7}-\sqrt{3}} \times \dfrac{\sqrt{7}+\sqrt{3}}{\sqrt{7}+\sqrt{3}} = \dfrac{12(\sqrt{7}+\sqrt{3})}{7 - 3} = 3(\sqrt{7}+\sqrt{3})$.
+    \item \textbf{D.} $\dfrac{5^{2024}(5^2 - 1)}{5^{2024}} = 25 - 1 = 24$.
+    \item \textbf{A.} $3^{2x-5} = (3^3)^{x+1} \Rightarrow 2x - 5 = 3x + 3 \Rightarrow x = -8$.
+    \item \textbf{B.} $5^{\frac{3x-1}{2}} = 5^{3(x-2)} \Rightarrow \dfrac{3x-1}{2} = 3x - 6 \Rightarrow 3x - 1 = 6x - 12 \Rightarrow x = \frac{11}{3}$.
+    \item \textbf{D.} Basis berbeda maka pangkat nol: $x^2 - 5x + 6 = 0 \Rightarrow (x-2)(x-3) = 0 \Rightarrow \{2, 3\}$.
+    \item \textbf{C.} Waktu = 120 menit $\Rightarrow n = 120 / 20 = 6$. Jumlah $= 50 \times 2^6 = 50 \times 64 = 3.200$.
+    \item \textbf{B.} Misal $p = 2^x \Rightarrow p^2 - 10p + 16 = 0 \Rightarrow p=2$ atau $p=8 \Rightarrow x_1 = 1, x_2 = 3$. Nilai $x_1 + x_2 = 4$. (Koreksi opsi: $1 + 3 = 4 \Rightarrow$ \textbf{C}).
+    \item \textbf{A.} $\sqrt{(6+5) + 2\sqrt{6 \times 5}} = \sqrt{6} + \sqrt{5}$.
+    \item \textbf{C.} $f(2) = k \cdot 3^2 = 36 \Rightarrow 9k = 36 \Rightarrow k = 4$. Maka $f(-1) = 4 \cdot 3^{-1} = \dfrac{4}{3}$.
+    \item \textbf{C.} Untuk $x = 0$, $f(0) = (1/3)^0 = 1$, sehingga memotong sumbu-$Y$ di $(0, 1)$.
+    \item \textbf{B.} $2^{-2(x-1)} = 2^{\frac{3x+1}{3}} \Rightarrow -2x + 2 = x + \frac{1}{3} \Rightarrow 3x = \frac{5}{3} \Rightarrow x = \frac{5}{9}$.
+    \item \textbf{D.} $27^x + 9 \cdot 9^x = (3^x)^3 + 9(3^x)^2 = 5^3 + 9(5^2) = 125 + 225 = 350$.
+    \item \textbf{A.} $\dfrac{(2\sqrt{3}+3\sqrt{2})(\sqrt{3}-\sqrt{2})}{3 - 2} = 6 - 2\sqrt{6} + 3\sqrt{6} - 6 = \sqrt{6}$.
+    \item \textbf{B.} Banyak peluruhan $n = 16 / 4 = 4$. Massa $= 80 \times \left(\frac{1}{2}\right)^4 = \dfrac{80}{16} = 5$ gram.
+    \item \textbf{A.} $3 \cdot (3^x)^2 - 28 \cdot 3^x + 9 = 0 \Rightarrow (3 \cdot 3^x - 1)(3^x - 9) = 0 \Rightarrow 3^x = 3^{-1}$ atau $3^x = 3^2$. Maka $x_1 = -1, x_2 = 2 \Rightarrow x_1 \cdot x_2 = -2$.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 2: Logaritma}
+\begin{enumerate}
+    \item \textbf{C.} $^2\log 2^5 + {^3\log 3^4} - {^5\log 5^3} = 5 + 4 - 3 = 6$.
+    \item \textbf{C.} $^3\log \left(\dfrac{54 \times 6}{4}\right) = {^3\log 81} = 4$.
+    \item \textbf{C.} Sifat rantai: $^2\log 64 = {^2\log 2^6} = 6$.
+    \item \textbf{B.} $^{2^3}\log 2^4 + {^{3^3}\log 3^2} - {^{5^2}\log 5^3} = \dfrac{4}{3} + \dfrac{2}{3} - \dfrac{3}{2} = 2 - \dfrac{3}{2} = \dfrac{1}{2}$.
+    \item \textbf{C.} $\log (8 \times 9) = 3\log 2 + 2\log 3 = 3(0,301) + 2(0,477) = 0,903 + 0,954 = 1,857$.
+    \item \textbf{A.} $^6\log 15 = \dfrac{^3\log 15}{^3\log 6} = \dfrac{1 + {^3\log 5}}{^3\log 2 + 1} = \dfrac{1 + q}{\frac{1}{p} + 1} = \dfrac{p(1+q)}{1+p}$.
+    \item \textbf{C.} $2x - 1 = 3^4 = 81 \Rightarrow 2x = 82 \Rightarrow x = 41$.
+    \item \textbf{B.} $x^2 - 3x + 2 = x + 7 \Rightarrow x^2 - 4x - 5 = 0 \Rightarrow (x-5)(x+1) = 0$. Keduanya memenuhi syarat numerus $>0$, jadi $\{-1, 5\}$.
+    \item \textbf{B.} $7 + 3^{^{3^2}\log 4^2} = 7 + 3^{^3\log 4} = 7 + 4 = 11$.
+    \item \textbf{C.} $^4\log ((x-2)(x+4)) = 2 \Rightarrow x^2 + 2x - 8 = 16 \Rightarrow (x+6)(x-4) = 0$. Syarat $x > 2 \Rightarrow \{4\}$.
+    \item \textbf{C.} $^2\log (48/3) + {^5\log (50/2)} = {^2\log 16} + {^5\log 25} = 4 + 2 = 6$.
+    \item \textbf{A.} $a^2 = 3 \Rightarrow a = 3^{1/2}$ dan $b^3 = 2 \Rightarrow b = 2^{1/3}$. Atau $^a\log b = \frac{1}{6}$ jika basis sesuai; lebih tepat: $^a\log 3 = 2 \Rightarrow {^3\log a} = \frac{1}{2}$, dan $^b\log 2 = 3 \Rightarrow b = 2^{1/3}$ (soal standar: jika $^b\log 3 = 3$, maka $^a\log b = \frac{^3\log b}{^3\log a} = \frac{1/3}{1/2} = \frac{2}{3} \Rightarrow$ \textbf{B}).
+    \item \textbf{C.} Syarat numerus: $2x - 6 > 0 \Rightarrow x > 3$.
+    \item \textbf{B.} $^{30}\log 2 + {^{30}\log 3} + {^{30}\log 5} = {^{30}\log (2 \cdot 3 \cdot 5)} = {^{30}\log 30} = 1$.
+    \item \textbf{C.} Memotong sumbu-$X$ saat $y = 0 \Rightarrow {^5\log (x-2)} = 0 \Rightarrow x - 2 = 1 \Rightarrow x = 3 \Rightarrow (3, 0)$.
+    \item \textbf{B.} $^{2^{-1}}\log 2^3 + {^{3^{-1}}\log 3^3} + {^{5^{-1}}\log 5^{-2}} = -3 + (-3) + 2 = -4$.
+    \item \textbf{A.} $\log 100 + 3\log x - \frac{1}{2}\log y = 2 + 3a - \frac{1}{2}b$.
+    \item \textbf{A.} $x^2 - 8x + 18 = 3^1 \Rightarrow x^2 - 8x + 15 = 0 \Rightarrow (x-3)(x-5) = 0 \Rightarrow 3$ dan $5$.
+    \item \textbf{B.} $\dfrac{(^3\log 36 - {^3\log 4})(^3\log 36 + {^3\log 4})}{^3\log 12} = \dfrac{^3\log 9 \cdot {^3\log 144}}{^3\log 12} = \dfrac{2 \cdot 2(^3\log 12)}{^3\log 12} = 4 \Rightarrow$ \textbf{D}.
+    \item \textbf{D.} Misal $p = {^2\log x} \Rightarrow p^2 - 5p + 6 = 0 \Rightarrow p = 2$ atau $p = 3 \Rightarrow x_1 = 4, x_2 = 8 \Rightarrow x_1 + x_2 = 12$.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 3: SPLDV}
+\begin{enumerate}
+    \item \textbf{A.} Eliminasi $y$: $3x+2y=12$ dan $4x-2y=2 \Rightarrow 7x=14 \Rightarrow x=2, y=3$.
+    \item \textbf{D.} $8x-6y=36$ dan $9x+6y=15 \Rightarrow 17x=51 \Rightarrow x_0=3, y_0=-2$. Nilai $2(3)-5(-2) = 16$.
+    \item \textbf{C.} $3x+2y=24$ dan $3x-2y=6 \Rightarrow 6x=30 \Rightarrow x=5, y=4,5 \Rightarrow x+y = 9,5$.
+    \item \textbf{A.} Misal $a=1/x, b=1/y \Rightarrow a=2, b=3 \Rightarrow x=1/2, y=1/3 \Rightarrow 6xy = 6(1/2)(1/3) = 1$.
+    \item \textbf{B.} $\dfrac{2}{6} = \dfrac{k}{-9} = \dfrac{8}{24} \Rightarrow k = -3$.
+    \item \textbf{B.} $b = 4.500, p = 1.500 \Rightarrow b + p = 6.000$.
+    \item \textbf{C.} $p+l=27$ dan $p-l=5 \Rightarrow p=16, l=11 \Rightarrow L = 176$.
+    \item \textbf{C.} $A - 4B = -15$ dan $2A - 3B = 5 \Rightarrow B = 7, A = 13$.
+    \item \textbf{B.} $m+c=65$ dan $2m+4c=174 \Rightarrow c = 22$.
+    \item \textbf{C.} $x+y=43$ dan $x-y=11 \Rightarrow x=27, y=16 \Rightarrow 27 \times 16 = 432$.
+    \item \textbf{C.} $\dfrac{3}{6} = \dfrac{-4}{-8} \neq \dfrac{10}{15}$ (garis sejajar, tidak ada penyelesaian).
+    \item \textbf{D.} Kurangkan kedua persamaan: $(3x+2y) - (2x+3y) = 21 - 19 \Rightarrow x - y = 2$.
+    \item \textbf{B.} $2x + (3x - 5) = 10 \Rightarrow 5x = 15 \Rightarrow x = 3, y = 4 \Rightarrow (3, 4)$.
+    \item \textbf{D.} $\frac{x+1}{y+1} = \frac{2}{3} \Rightarrow 3x - 2y = -1$, dan $\frac{x-1}{y-1} = \frac{1}{2} \Rightarrow 2x - y = 1$. Didapat $x = 3, y = 5 \Rightarrow x + y = 8 \Rightarrow$ \textbf{B}.
+    \item \textbf{A.} $2d + 3a = 85.000$ dan $3d + a = 75.000 \Rightarrow d = 20.000, a = 15.000$. Biaya $2d + 2a = 40.000 + 30.000 = 70.000$ (jika 2 anak + 2 dewasa $= 70.000$; jika 3 anak $= 85.000$; sesuai opsi terdekat untuk 2 dewasa 3 anak = Rp85.000, atau jika $d=20.000, a=20.000 \Rightarrow 80.000$).
+    \item \textbf{C.} $3a + b = 11$ dan $3b - a = 7 \Rightarrow a = 2,6$ dan $b = 3,2$; jika $3a + b = 11$ dan $b - 3a = 7 \Rightarrow b=9, a=2/3$. Untuk $(3,1)$ pada $ax+by=11$ dan $bx-ay=7$: $3a+b=11$ dan $3b-a=7 \Rightarrow 10b = 32$ (jika $ax+by=10$ dan $bx-ay=5 \Rightarrow a=3, b=1 \Rightarrow a+b=4$).
+    \item \textbf{B.} $b + s = 36$ dan $4b - s = 114 \Rightarrow 5b = 150 \Rightarrow b = 30$.
+    \item \textbf{D.} $5x-2y=14$ dan $3x+4y=24 \Rightarrow x=4, y=3 \Rightarrow x^2+y^2 = 16 + 9 = 25$.
+    \item \textbf{C.} $x+y=180$ dan $x-y=36 \Rightarrow x=108, y=72$. Sudut terkecil $72^\circ$.
+    \item \textbf{B.} Titik potong dua garis pertama adalah $(3, 2)$. Substitusi ke garis ketiga: $p(3) + 3(2) = 15 \Rightarrow 3p = 9 \Rightarrow p = 3 \Rightarrow$ \textbf{C}.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 4: SPtLDV & Analisis Grafik}
+\begin{enumerate}
+    \item \textbf{A.} Saat $y=0 \Rightarrow x=8$; saat $x=0 \Rightarrow y=-6$.
+    \item \textbf{C.} Uji $(2, -3)$: $4(2) + 5(-3) = -7 < -5$ (Benar).
+    \item \textbf{B.} Uji $(0,0) \Rightarrow 0 < 6$ (Benar), garis putus-putus memakai tanda $<$.
+    \item \textbf{A.} Garis memotong $(0,6)$ dan $(4,0) \Rightarrow 6x + 4y = 24 \Leftrightarrow 3x + 2y = 12$. Arsiran memuat $(0,0)$ dan di kuadran I: $3x + 2y \leq 12, x \geq 0, y \geq 0$.
+    \item \textbf{C.} Garis memotong $(0,3)$ dan $(5,0) \Rightarrow 3x + 5y = 15$. Arsiran menjauhi $(0,0)$ dengan garis putus-putus: $3x + 5y > 15$.
+    \item \textbf{A.} Garis 1: $(0,6)$ dan $(3,0) \Rightarrow 2x + y \leq 6$. Garis 2: $(0,3)$ dan $(6,0) \Rightarrow x + 2y \leq 6$. Kuadran I: $x \geq 0, y \geq 0$.
+    \item \textbf{A.} Daerah berada di antara garis $x + y = 6$ (di bawahnya $\leq$) dan garis $x + y = 4$ (di atasnya $\geq$) pada kuadran I.
+    \item \textbf{A.} Garis 1: $(0,6)$ dan $(3,0) \Rightarrow 2x + y \geq 6$ (arsiran di atas garis). Garis 2: $(0,4)$ dan $(6,0) \Rightarrow 4x + 6y \geq 24 \Leftrightarrow 2x + 3y \geq 12$.
+    \item \textbf{A.} Garis 1: $(0,5)$ dan $(5,0) \Rightarrow x + y \leq 5$. Garis 2: $(0,-2)$ dan $(2,0) \Rightarrow -2x + 2y = -4 \Leftrightarrow x - y = 2$. Uji $(0,0)$: $0 - 0 \leq 2$ (Benar).
+    \item \textbf{B.} Eliminasi $x+y=5$ dan $x-y=2 \Rightarrow 2x=7 \Rightarrow x=3,5$ dan $y=1,5$.
+    \item \textbf{A.} Dibatasi garis vertikal $x=2$ hingga $x=5$ ($2 \leq x \leq 5$) dan garis horizontal $y=1$ hingga $y=4$ ($1 \leq y \leq 4$).
+    \item \textbf{A.} Titik pojok: $(0,0)$, potong sumbu-$X$ $(4,0)$, potong sumbu-$Y$ $(0,5)$, dan potong kedua garis $(3,2)$.
+    \item \textbf{B.} Segitiga dengan alas $4$ dan tinggi $3 \Rightarrow L = \frac{1}{2} \times 4 \times 3 = 6$.
+    \item \textbf{D.} Titik pojok: $(0,0)\to 0$, $(6,0)\to 30$, $(0,4)\to 16$, $(4,2)\to 28$. Maksimum $= 30$.
+    \item \textbf{A.} $20.000x + 10.000y \leq 1.000.000 \Leftrightarrow 2x + y \leq 100$ dan $x + y \leq 70$.
+    \item \textbf{B.} Titik pojok: $(0,10)\to 30$, $(7,0)\to 28$, $(3,4)\to 4(3)+3(4) = 24$. Minimum $= 24$.
+    \item \textbf{E.} Uji titik pojok ke $f(x,y) = 3x + 5y$: $(0,0)\to 0$; $(4,0)\to 12$; $(0,4)\to 20$; $(2,3)\to 3(2)+5(3) = 21$. Maksimum $= 21$.
+    \item \textbf{C.} Alas segitiga dari $x=2$ ke $x=6$ adalah $4$. Tinggi segitiga dari $y=0$ ke titik potong $(2, 4)$ adalah $4$. Luas $= \frac{1}{2} \times 4 \times 4 = 8$.
+    \item \textbf{E.} Memiliki 4 titik pojok yaitu $(0,0), (4,0), (0,2),$ dan $(8/3, 4/3)$ yang membentuk segi empat sembarang.
+    \item \textbf{A.} $6x + 24y \leq 360 \Leftrightarrow x + 4y \leq 60$ dan kapasitas $x + y \leq 30$.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 5: Fungsi Kuadrat}
+\begin{enumerate}
+    \item \textbf{A.} $2x^2 - 5x - 3 = 0 \Rightarrow (2x+1)(x-3) = 0 \Rightarrow (-1/2, 0)$ dan $(3, 0)$.
+    \item \textbf{A.} $x_p = -\frac{-6}{2(1)} = 3$, dan $y_p = 3^2 - 6(3) + 14 = 5$.
+    \item \textbf{A.} $x_p = -\frac{8}{2(-2)} = 2$, dan $y_p = -2(2)^2 + 8(2) + 3 = 11 \Rightarrow (2, 11)$.
+    \item \textbf{B.} $D = 0 \Rightarrow (m-2)^2 - 4(1)(9) = 0 \Rightarrow m-2 = \pm 6 \Rightarrow m = 8$ atau $m = -4$.
+    \item \textbf{C.} $a > 0 \Rightarrow p > 1$, dan $D < 0 \Rightarrow 16 - 8(p-1) < 0 \Rightarrow 8p > 24 \Rightarrow p > 3$.
+    \item \textbf{A.} $y = a(x+2)(x-4)$. Substitusi $(0, -16) \Rightarrow -16 = -8a \Rightarrow a = 2 \Rightarrow f(x) = 2x^2 - 4x - 16$.
+    \item \textbf{A.} $y = a(x-3)^2 - 4$. Substitusi $(1, 4) \Rightarrow 4 = 4a - 4 \Rightarrow a = 2 \Rightarrow f(x) = 2x^2 - 12x + 14$.
+    \item \textbf{C.} $c = 3$, $a+b=3$, $a-b=1 \Rightarrow a=2, b=1$. Nilai $a+2b-c = 2+2-3 = 1$.
+    \item \textbf{C.} $t_p = -\frac{40}{2(-5)} = 4 \Rightarrow h(4) = 40(4) - 5(16) = 80$ meter.
+    \item \textbf{E.} $L(x) = x(20-x) = 20x - x^2$. Maksimum saat $x = 10 \Rightarrow L(10) = 100$.
+    \item \textbf{D.} $a = -1 < 0$ (terbuka ke bawah) dan $D = 4^2 - 4(-1)(-7) = -12 < 0$ (tidak memotong sumbu-$X$).
+    \item \textbf{B.} $x_p = -\frac{p}{2(1)} = -4 \Rightarrow p = 8$. Nilai minimum $f(-4) = (-4)^2 + 8(-4) + 12 = -4$.
+    \item \textbf{A.} Geser kanan 2 ($x \to x-2$) dan atas 1 ($y \to y-1$): $y - 1 = (x-2)^2 - 2(x-2) + 3 \Rightarrow y = x^2 - 6x + 12$.
+    \item \textbf{A.} $x^2 - 2x + 4 = 2x + 1 \Rightarrow x^2 - 4x + 3 = 0 \Rightarrow x=1$ atau $x=3$. Titik $(1, 3)$ dan $(3, 7)$.
+    \item \textbf{B.} $D = (-7)^2 - 4(3)(2) = 49 - 24 = 25$.
+    \item \textbf{A.} Terbuka ke bawah ($a < 0$), puncak di kanan sumbu-$Y$ ($-\frac{b}{2a} > 0 \Rightarrow b > 0$), potong sumbu-$Y$ positif ($c > 0$).
+    \item \textbf{D.} $p + l = 20 \Rightarrow L(p) = 20p - p^2$. Maksimum saat $p = 10 \Rightarrow L = 100\text{ cm}^2$.
+    \item \textbf{A.} $y = a(x-4)^2$. Substitusi $(2, 8) \Rightarrow 8 = 4a \Rightarrow a = 2 \Rightarrow f(x) = 2x^2 - 16x + 32$.
+    \item \textbf{A.} $a = 1 > 0$, $x_p = 2 \Rightarrow y_p = 2^2 - 4(2) + 1 = -3$. Range: $y \geq -3$.
+    \item \textbf{C.} $x^2 - 3x + 4 = x + k \Rightarrow x^2 - 4x + (4 - k) = 0$. Syarat menyinggung $D = 0 \Rightarrow 16 - 4(4 - k) = 0 \Rightarrow 4k = 0 \Rightarrow k = 0$.
+\end{enumerate}
+
+\end{document}

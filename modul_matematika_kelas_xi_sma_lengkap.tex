@@ -1,0 +1,1960 @@
+\documentclass[11pt, a4paper]{report}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[indonesian, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{indonesian}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
+
+% Add because main language is not English
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% --- SMART PACKAGE LOADING ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multicol}
+
+% Definisi Warna Kustom untuk Estetika Modul
+\definecolor{primarycolor}{RGB}{20, 60, 115}
+\definecolor{secondarycolor}{RGB}{235, 242, 250}
+\definecolor{accentcolor}{RGB}{175, 40, 40}
+\definecolor{shadedarea}{RGB}{90, 155, 215}
+
+% Pengaturan Kotak Rumus & Contoh Soal
+\newtcolorbox{rumusbox}[1]{
+    colback=secondarycolor,
+    colframe=primarycolor,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=3mm,
+    boxrule=1pt
+}
+
+\newtcolorbox{contohbox}[1]{
+    colback=gray!6!white,
+    colframe=primarycolor!80!black,
+    fonttitle=\bfseries,
+    title=#1,
+    arc=2mm,
+    boxrule=0.8pt
+}
+
+% --- HYPERREF (ALWAYS LAST) ---
+\usepackage[colorlinks=true, linkcolor=primarycolor, urlcolor=primarycolor]{hyperref}
+
+\begin{document}
+
+% ==============================================================================
+% HALAMAN JUDUL (COVER)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.8cm}
+    {\Large \textbf{\color{primarycolor} MODUL PEMBELAJARAN MANDIRI}} \\[0.4cm]
+    {\Huge \textbf{MATEMATIKA}} \\[0.3cm]
+    {\LARGE \textbf{KELAS XI SMA / MA}} \\[1.2cm]
+    
+    \begin{tcolorbox}[colback=secondarycolor, colframe=primarycolor, width=0.9\textwidth, arc=4mm]
+        \centering
+        \vspace{0.3cm}
+        \textbf{\large CAKUPAN MATERI & EVALUASI:} \\[0.4cm]
+        \begin{itemize}[leftmargin=1.5cm]
+            \item[\textbf{Bab 1.}] Lingkaran (Unsur, Panjang Busur, Luas Juring, Tembereng, & Sudut)
+            \item[\textbf{Bab 2.}] Fungsi (Domain, Kodomain, Range, Komposisi, & Fungsi Invers)
+            \item[\textbf{Bab 3.}] Sistem Persamaan Linear Tiga Variabel (SPLTV)
+            \item[\textbf{Bab 4.}] Polinomial (Suku Banyak, Pembagian, Teorema Sisa, & Faktor)
+            \item[\textbf{Bab 5.}] Matriks (Operasi, Determinan, Invers, & Aplikasi SPL)
+            \item[\textbf{Bab 6.}] Trigonometri (Identitas, Grafik, Aturan Sinus-Cosinus, & Persamaan)
+            \item[\textbf{Bab 7.}] Bank Soal Drill Evaluasi (120 Soal Pilihan Ganda & Pembahasan)
+        \end{itemize}
+        \vspace{0.3cm}
+    \end{tcolorbox}
+    
+    \vfill
+    {\large Dilengkapi Rangkuman Konsep, Ilustrasi Visual Detail, Contoh Soal Terstruktur, serta 120 Soal Drill Pilihan Ganda (20 Soal/Bab) dan Pembahasan Lengkap} \\[1cm]
+    \rule{\textwidth}{1.5pt} \\[0.2cm]
+    {\small Kurikulum Merdeka (Matematika Wajib & Tingkat Lanjut)}
+\end{titlepage}
+
+% ==============================================================================
+% DAFTAR ISI
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% BAB 1: LINGKARAN
+% ==============================================================================
+\chapter{Lingkaran}
+
+\section{Unsur-Unsur Lingkaran dan Hubungan Sudut}
+Lingkaran adalah tempat kedudukan titik-titik pada bidang datar yang berjarak sama terhadap suatu titik tertentu yang disebut \textbf{pusat lingkaran} ($O$). Jarak yang sama tersebut disebut \textbf{jari-jari} ($r$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+    % Lingkaran utama
+    \draw[thick, primarycolor] (0,0) circle (2.5cm);
+    \fill[black] (0,0) circle (1.8pt) node[below left] {$O$};
+    
+    % Juring AOB
+    \fill[shadedarea, opacity=0.35] (0,0) -- (2.5,0) arc (0:60:2.5cm) -- cycle;
+    \draw[thick, primarycolor] (0,0) -- (2.5,0) node[right] {$A$};
+    \draw[thick, primarycolor] (0,0) -- (60:2.5cm) node[above right] {$B$};
+    
+    % Sudut pusat alpha
+    \draw[thick, accentcolor] (0.6,0) arc (0:60:0.6cm);
+    \node[accentcolor] at (30:0.95cm) {\small $\alpha$};
+    
+    % Tembereng BC
+    \fill[accentcolor, opacity=0.25] (110:2.5cm) arc (110:190:2.5cm) -- cycle;
+    \draw[thick, accentcolor] (110:2.5cm) node[above left] {$C$} -- (190:2.5cm) node[left] {$D$};
+    
+    % Apotema
+    \draw[dashed, thick, black] (0,0) -- (150:1.915cm) node[midway, below left] {\small Apotema};
+    
+    % Label
+    \node at (30:1.75cm) {\small \textbf{Juring}};
+    \node[accentcolor] at (150:2.22cm) {\tiny \textbf{Tembereng}};
+    \node[below] at (1.25,0) {\small $r$};
+\end{tikzpicture}
+\caption{Visualisasi unsur-unsur lingkaran: jari-jari ($r$), juring $AOB$, tembereng $CD$, tali busur, dan apotema.}
+\end{figure}
+
+\begin{rumusbox}{Rumus Penting Pengukuran & Sudut Lingkaran}
+Misalkan sudut pusat $\angle AOB = \alpha$ (dalam derajat) dan jari-jari lingkaran $r$:
+\begin{enumerate}
+    \item \textbf{Keliling dan Luas Lingkaran:} $K = 2\pi r = \pi d$ \quad dan \quad $L = \pi r^2$
+    \item \textbf{Panjang Busur $AB$:}
+    \[
+    \text{Panjang Busur } AB = \dfrac{\alpha}{360^\circ} \times 2\pi r
+    \]
+    \item \textbf{Luas Juring $AOB$:}
+    \[
+    \text{Luas Juring } AOB = \dfrac{\alpha}{360^\circ} \times \pi r^2
+    \]
+    \item \textbf{Luas Tembereng:}
+    \[
+    \text{Luas Tembereng} = \text{Luas Juring } AOB - \text{Luas } \triangle AOB = \left(\dfrac{\alpha}{360^\circ} \pi r^2\right) - \left(\dfrac{1}{2} r^2 \sin \alpha\right)
+    \]
+    \item \textbf{Hubungan Sudut Pusat dan Sudut Keliling:}
+    \begin{itemize}
+    \item $\text{Luas Juring} = \dfrac{90^\circ}{360^\circ} \times \dfrac{22}{7} \times 14 \times 14 = \dfrac{1}{4} \times 616 = 154\text{ cm}^2$.
+    \item $\text{Luas Segitiga} = \dfrac{1}{2} \times 14 \times 14 = 98\text{ cm}^2$.
+    \item $\text{Luas Tembereng} = 154 - 98 = \mathbf{56\text{ cm}^2}$.
+\end{itemize}
+\vspace{0.2cm}
+\textbf{Soal 3:} Tentukan pusat dan jari-jari lingkaran yang memiliki persamaan $x^2 + y^2 - 8x + 6y - 11 = 0$, serta hitung panjang garis singgung persekutuan luar jika terdapat lingkaran kedua berjari-jari $3\text{ cm}$ dengan jarak antar pusat $13\text{ cm}$! \\
+\textbf{Pembahasan:}
+\begin{itemize}
+    \item Pusat $P_1 = \left(-\dfrac{-8}{2}, -\dfrac{6}{2}\right) = \mathbf{(4, -3)}$.
+    \item Jari-jari $r_1 = \sqrt{4^2 + (-3)^2 - (-11)} = \sqrt{16 + 9 + 11} = \sqrt{36} = \mathbf{6\text{ cm}}$.
+    \item Garis singgung luar: $l = \sqrt{p^2 - (r_1 - r_2)^2} = \sqrt{13^2 - (6 - 3)^2} = \sqrt{169 - 9} = \sqrt{160} = \mathbf{4\sqrt{10}\text{ cm}}$.
+\end{itemize}
+\end{contohbox}
+
+% ==============================================================================
+% BAB 2: FUNGSI (DOMAIN, KODOMAIN, RANGE, KOMPOSISI, & INVERS)
+% ==============================================================================
+\chapter{Fungsi, Komposisi Fungsi, dan Fungsi Invers}
+
+\section{Domain, Kodomain, dan Range}
+Suatu fungsi $f : A \to B$ adalah relasi khusus yang memasangkan setiap anggota himpunan $A$ dengan tepat satu anggota himpunan $B$.
+\begin{itemize}
+    \item \textbf{Domain ($D_f$):} Daerah asal fungsi (himpunan nilai $x$ agar fungsi terdefinisi).
+    \item \textbf{Kodomain ($K_f$):} Daerah kawan (seluruh anggota himpunan $B$).
+    \item \textbf{Range ($R_f$):} Daerah hasil (himpunan nilai $y = f(x)$ yang merupakan pasangan dari domain).
+\end{itemize}
+
+\begin{rumusbox}{Syarat Menentukan Domain Alami ($D_f$)}
+\begin{enumerate}
+    \item \textbf{Fungsi Polinomial:} $f(x) = a_nx^n + \dots + a_0 \implies D_f = \{x \mid x \in \mathbb{R}\}$.
+    \item \textbf{Fungsi Rasional (Pecahan):} $f(x) = \dfrac{g(x)}{h(x)} \implies$ Penyebut tidak boleh nol: $h(x) \neq 0$.
+    \item \textbf{Fungsi Irasional (Akar Genap):} $f(x) = \sqrt{g(x)} \implies$ Di dalam akar tidak negatif: $g(x) \geq 0$.
+    \item \textbf{Kombinasi Akar di Penyebut:} $f(x) = \dfrac{1}{\sqrt{g(x)}} \implies g(x) > 0$.
+\end{enumerate}
+\end{rumusbox}
+
+\section{Aljabar Fungsi, Komposisi Fungsi, dan Fungsi Invers}
+\begin{itemize}
+    \item \textbf{Komposisi Fungsi:} Penggabungan dua fungsi secara berurutan:
+    \[
+    (f \circ g)(x) = f(g(x)) \qquad \text{dan} \qquad (g \circ f)(x) = g(f(x))
+    \]
+    Sifat: Tidak komutatif ($f \circ g \neq g \circ f$), tetapi asosiatif ($(f \circ g) \circ h = f \circ (g \circ h)$).
+    \item \textbf{Fungsi Invers ($f^{-1}$):} Fungsi kebalikan di mana $y = f(x) \iff x = f^{-1}(y)$.
+    \begin{itemize}
+        \item Jika $f(x) = ax + b$, maka $f^{-1}(x) = \dfrac{x - b}{a}$.
+        \item Jika $f(x) = \dfrac{ax + b}{cx + d}$, maka $f^{-1}(x) = \dfrac{-dx + b}{cx - a}$ (dengan $x \neq \frac{a}{c}$).
+        \item Sifat invers komposisi: $(f \circ g)^{-1}(x) = (g^{-1} \circ f^{-1})(x)$.
+    \end{itemize}
+\end{itemize}
+
+\begin{contohbox}{Contoh Soal Bab 2}
+\textbf{Soal 1:} Tentukan daerah asal (domain) alami dari fungsi $f(x) = \dfrac{\sqrt{2x - 6}}{x - 5}$! \\
+\textbf{Pembahasan:} \\
+Syarat pembilang (dalam akar): $2x - 6 \geq 0 \Rightarrow x \geq 3$. \\
+Syarat penyebut (tidak nol): $x - 5 \neq 0 \Rightarrow x \neq 5$. \\
+Jadi, $D_f = \mathbf{\{x \mid x \geq 3, x \neq 5, x \in \mathbb{R}\}}$. \\[0.2cm]
+\textbf{Soal 2:} Diketahui $f(x) = 3x - 2$ dan $g(x) = x^2 + 1$. Tentukan $(f \circ g)(2)$ dan $f^{-1}(x)$! \\
+\textbf{Pembahasan:}
+\begin{itemize}
+    \item $(f \circ g)(2) = f(g(2)) = f(2^2 + 1) = f(5) = 3(5) - 2 = \mathbf{13}$.
+    \item Misal $y = 3x - 2 \Rightarrow 3x = y + 2 \Rightarrow x = \dfrac{y + 2}{3}$. Maka $f^{-1}(x) = \mathbf{\dfrac{x + 2}{3}}$.
+\end{itemize}
+\vspace{0.2cm}
+\textbf{Soal 3:} Diketahui $f(x) = \dfrac{2x + 1}{x - 3}$ dengan $x \neq 3$ dan $g(x) = x + 4$. Tentukan $f^{-1}(x)$ serta nilai dari $(f \circ g)^{-1}(3)$! \\
+\textbf{Pembahasan:}
+\begin{itemize}
+    \item Menggunakan rumus invers fungsi rasional: $f^{-1}(x) = \dfrac{3x + 1}{x - 2}$ (untuk $x \neq 2$).
+    \item Komposisi fungsi: $(f \circ g)(x) = f(x + 4) = \dfrac{2(x + 4) + 1}{(x + 4) - 3} = \dfrac{2x + 9}{x + 1}$.
+    \item Misal $(f \circ g)^{-1}(3) = k \iff (f \circ g)(k) = 3 \Rightarrow \dfrac{2k + 9}{k + 1} = 3 \Rightarrow 2k + 9 = 3k + 3 \Rightarrow \mathbf{k = 6}$.
+\end{itemize}
+\end{contohbox}
+
+% ==============================================================================
+% BAB 3: SISTEM PERSAMAAN LINEAR TIGA VARIABEL (SPLTV)
+% ==============================================================================
+\chapter{Sistem Persamaan Linear Tiga Variabel (SPLTV)}
+
+\section{Bentuk Umum dan Metode Penyelesaian}
+SPLTV adalah sistem persamaan yang terdiri atas tiga persamaan linear dengan tiga variabel berbeda (umumnya $x, y,$ dan $z$):
+\[
+\begin{cases}
+a_1 x + b_1 y + c_1 z = d_1 \\
+a_2 x + b_2 y + c_2 z = d_2 \\
+a_3 x + b_3 y + c_3 z = d_3
+\end{cases}
+\]
+Himpunan penyelesaian SPLTV berupa pasangan terurut tunggal $(x, y, z)$.
+
+\begin{rumusbox}{Langkah Strategis Menyelesaikan SPLTV (Eliminasi-Substitusi)}
+\begin{enumerate}
+    \item Pilih dua pasang persamaan (misal Pers. 1 \& 2, serta Pers. 1 \& 3) untuk mengeliminasi \textbf{satu variabel yang sama} (misalnya variabel $z$), sehingga diperoleh dua persamaan baru dalam dua variabel (SPLDV).
+    \item Selesaikan SPLDV tersebut menggunakan metode eliminasi dan substitusi untuk menemukan nilai dua variabel pertama (misalnya $x$ dan $y$).
+    \item Substitusikan nilai $x$ dan $y$ yang telah diperoleh ke salah satu persamaan awal (Pers. 1, 2, atau 3) untuk mendapatkan nilai variabel ketiga ($z$).
+\end{enumerate}
+\end{rumusbox}
+
+\begin{contohbox}{Contoh Soal Bab 3}
+\textbf{Soal:} Tentukan himpunan penyelesaian dari SPLTV berikut:
+\[
+\begin{cases}
+x + y + z = 6 \quad \dots (1) \\
+2x - y + z = 3 \quad \dots (2) \\
+x + 2y - z = 2 \quad \dots (3)
+\end{cases}
+\]
+\textbf{Pembahasan:} \\
+\textbf{Langkah 1:} Eliminasi $z$ dari (1) dan (3) dengan menjumlahkan keduanya: \\
+$(x + y + z) + (x + 2y - z) = 6 + 2 \Rightarrow 2x + 3y = 8 \quad \dots (4)$ \\
+Eliminasi $z$ dari (2) dan (3) dengan menjumlahkan keduanya: \\
+$(2x - y + z) + (x + 2y - z) = 3 + 2 \Rightarrow 3x + y = 5 \Rightarrow y = 5 - 3x \quad \dots (5)$ \\
+\textbf{Langkah 2:} Substitusi (5) ke (4): \\
+$2x + 3(5 - 3x) = 8 \Rightarrow 2x + 15 - 9x = 8 \Rightarrow -7x = -7 \Rightarrow \mathbf{x = 1}$. \\
+Substitusi $x = 1$ ke (5): $y = 5 - 3(1) \Rightarrow \mathbf{y = 2}$. \\
+\textbf{Langkah 3:} Substitusi $x=1, y=2$ ke (1): $1 + 2 + z = 6 \Rightarrow \mathbf{z = 3}$. \\
+Jadi, $\mathbf{HP = \{(1, 2, 3)\}}$. \\[0.2cm]
+\textbf{Soal 2 (Aplikasi Cerita):} Di sebuah koperasi sekolah, harga $2$ pulpen, $1$ buku, dan $1$ penggaris adalah Rp13.000,00. Harga $1$ pulpen, $2$ buku, dan $1$ penggaris adalah Rp15.000,00. Sedangkan harga $1$ pulpen, $1$ buku, dan $2$ penggaris adalah Rp12.000,00. Berapakah harga $1$ buku tulis? \\
+\textbf{Pembahasan:} \\
+Misal $p =$ harga pulpen, $b =$ harga buku, dan $g =$ harga penggaris: \\
+(1) $2p + b + g = 13.000$ \\
+(2) $p + 2b + g = 15.000$ \\
+(3) $p + b + 2g = 12.000$ \\
+Jumlahkan ketiga persamaan: $4p + 4b + 4g = 40.000 \Rightarrow p + b + g = 10.000 \quad \dots (4)$. \\
+Kurangkan persamaan (2) dengan persamaan (4): $(p + 2b + g) - (p + b + g) = 15.000 - 10.000 \Rightarrow \mathbf{b = \text{Rp}5.000,00}$.
+\end{contohbox}
+
+% ==============================================================================
+% BAB 4: POLINOMIAL (SUKU BANYAK)
+% ==============================================================================
+\chapter{Polinomial (Suku Banyak)}
+
+\section{Definisi dan Operasi Aljabar Polinomial}
+Polinomial berderajat $n$ dalam variabel $x$ adalah bentuk aljabar:
+\[
+P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_2 x^2 + a_1 x + a_0
+\]
+dengan syarat $n$ adalah bilangan cacah ($0, 1, 2, \dots$), koefisien $a_i \in \mathbb{R}$, dan $a_n \neq 0$.
+\begin{itemize}
+    \item \textbf{Derajat Polinomial:} Pangkat tertinggi dari variabel $x$ yang memiliki koefisien tak nol.
+    \item \textbf{Suku Tetap (Konstanta):} Suku yang tidak memuat variabel ($a_0$).
+\end{itemize}
+
+\section{Pembagian Polinomial, Teorema Sisa, dan Teorema Faktor}
+Jika polinomial $P(x)$ dibagi oleh pembagi $B(x)$ menghasilkan hasil bagi $H(x)$ dan sisa pembagian $S(x)$, berlaku algoritma pembagian:
+\[
+P(x) = B(x) \cdot H(x) + S(x)
+\]
+dengan derajat $S(x)$ selalu lebih kecil daripada derajat $B(x)$.
+
+\begin{rumusbox}{Teorema Sisa dan Teorema Faktor}
+\begin{enumerate}
+    \item \textbf{Teorema Sisa 1:} Jika $P(x)$ dibagi oleh $(x - k)$, maka sisanya adalah $S = P(k)$.
+    \item \textbf{Teorema Sisa 2:} Jika $P(x)$ dibagi oleh $(ax - b)$, maka sisanya adalah $S = P\left(\dfrac{b}{a}\right)$.
+    \item \textbf{Teorema Sisa 3:} Jika $P(x)$ dibagi oleh $(x - a)(x - b)$, maka sisanya berbentuk linear $S(x) = px + q$, dengan $S(a) = P(a)$ dan $S(b) = P(b)$.
+    \item \textbf{Teorema Faktor:} $(x - k)$ merupakan faktor dari $P(x)$ jika dan hanya jika sisa pembagiannya nol ($P(k) = 0$).
+\end{enumerate}
+\end{rumusbox}
+
+\begin{contohbox}{Contoh Soal Bab 4}
+\textbf{Soal:} Diketahui polinomial $P(x) = 2x^3 - 5x^2 + ax + 6$. Jika $P(x)$ habis dibagi oleh $(x - 2)$, tentukan nilai $a$ dan sisa pembagian $P(x)$ jika dibagi oleh $(x + 1)$! \\
+\textbf{Pembahasan:} \\
+Karena habis dibagi $(x - 2)$, menurut Teorema Faktor berlaku $P(2) = 0$: \\
+$2(2)^3 - 5(2)^2 + a(2) + 6 = 0 \Rightarrow 16 - 20 + 2a + 6 = 0 \Rightarrow 2a + 2 = 0 \Rightarrow \mathbf{a = -1}$. \\
+Sehingga $P(x) = 2x^3 - 5x^2 - x + 6$. \\
+Sisa pembagian $P(x)$ oleh $(x + 1)$ adalah $P(-1)$: \\
+$P(-1) = 2(-1)^3 - 5(-1)^2 - (-1) + 6 = -2 - 5 + 1 + 6 = \mathbf{0}$. \\[0.2cm]
+\textbf{Soal 2:} Suatu polinomial $F(x)$ jika dibagi $(x - 2)$ bersisa $7$ dan jika dibagi $(x + 1)$ bersisa $-2$. Tentukan sisa pembagian $F(x)$ jika dibagi oleh $(x^2 - x - 2)$! \\
+\textbf{Pembahasan:} \\
+Perhatikan bahwa pembagi dapat difaktorkan: $x^2 - x - 2 = (x - 2)(x + 1)$. Karena pembagi berderajat $2$, misalkan sisanya berbentuk linear $S(x) = px + q$:
+\begin{itemize}
+    \item Dari teorema sisa: $S(2) = F(2) = 7 \Rightarrow 2p + q = 7$.
+    \item Dari teorema sisa: $S(-1) = F(-1) = -2 \Rightarrow -p + q = -2$.
+\end{itemize}
+Kurangkan kedua persamaan: $3p = 9 \Rightarrow p = 3$. Substitusi $p = 3$ ke $-p + q = -2 \Rightarrow -3 + q = -2 \Rightarrow q = 1$. \\
+Jadi, sisa pembagiannya adalah $\mathbf{S(x) = 3x + 1}$.
+\end{contohbox}
+
+% ==============================================================================
+% BAB 5: MATRIKS
+% ==============================================================================
+\chapter{Matriks}
+
+\section{Konsep Dasar dan Operasi Matriks}
+Matriks adalah susunan bilangan yang diatur menurut baris dan kolom dalam tanda kurung. Matriks dengan $m$ baris dan $n$ kolom disebut berordo $m \times n$.
+\begin{itemize}
+    \item \textbf{Transpos Matriks ($A^T$):} Mengubah baris menjadi kolom dan kolom menjadi baris.
+    \item \textbf{Kesamaan Matriks:} Dua matriks sama ($A = B$) jika ordonya sama dan elemen-elemen seletak bernilai sama.
+    \item \textbf{Perkalian Matriks:} Matriks $A_{m \times p}$ dapat dikalikan dengan $B_{p \times n}$ menghasilkan matriks $C_{m \times n}$. Sifat: Tidak komutatif ($AB \neq BA$).
+\end{itemize}
+
+\section{Determinan dan Invers Matriks}
+\begin{rumusbox}{Rumus Determinan dan Invers Matriks Ordo $2 \times 2$ dan $3 \times 3$}
+\begin{enumerate}
+    \item \textbf{Determinan Ordo $2 \times 2$:} Jika $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, maka $\det(A) = |A| = ad - bc$.
+    \item \textbf{Invers Ordo $2 \times 2$:}
+    \[
+    A^{-1} = \dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+    \]
+    \item \textbf{Matriks Singular:} Matriks yang tidak memiliki invers, terjadi saat $\det(A) = 0$.
+    \item \textbf{Determinan Ordo $3 \times 3$ (Aturan Sarrus):}
+    \[
+    \det \begin{pmatrix} a & b & c \\ d & e & f \\ g & h & i \end{pmatrix} = (aei + bfg + cdh) - (ceg + afh + bdi)
+    \]
+    \item \textbf{Persamaan Matriks:}
+    \[
+    AX = B \implies X = A^{-1}B \qquad \text{dan} \qquad XA = B \implies X = BA^{-1}
+    \]
+\end{enumerate}
+\end{rumusbox}
+$X = A^{-1}B = \begin{pmatrix} 4 & -3 \\ -5 & 4 \end{pmatrix} \begin{pmatrix} 2 & -1 \\ 3 & 1 \end{pmatrix} = \begin{pmatrix} 8 - 9 & -4 - 3 \\ -10 + 12 & 5 + 4 \end{pmatrix} = \mathbf{\begin{pmatrix} -1 & -7 \\ 2 & 9 \end{pmatrix}}$. \\[0.2cm]
+\textbf{Soal 2:} Diketahui matriks $K = \begin{pmatrix} x + 2 & 4 \\ 3 & x - 1 \end{pmatrix}$. Tentukan nilai $x$ agar matriks $K$ merupakan matriks singular, lalu hitung determinan matriks ordo $3 \times 3$, $M = \begin{pmatrix} 1 & 2 & 0 \\ 3 & 1 & 2 \\ 0 & 1 & 3 \end{pmatrix}$! \\
+\textbf{Pembahasan:}
+\begin{itemize}
+    \item Syarat matriks singular adalah $\det(K) = 0$: $(x + 2)(x - 1) - (4)(3) = 0 \Rightarrow x^2 + x - 2 - 12 = 0 \Rightarrow x^2 + x - 14 = 0 \Rightarrow \mathbf{x = \dfrac{-1 \pm \sqrt{57}}{2}}$.
+    \item Determinan $M$ dengan ekspansi baris pertama: $\det(M) = 1(3 - 2) - 2(9 - 0) + 0 = 1 - 18 = \mathbf{-17}$.
+\end{itemize}
+\end{contohbox}
+
+% ==============================================================================
+% BAB 6: TRIGONOMETRI
+% ==============================================================================
+\chapter{Trigonometri}
+
+\section{Perbandingan, Kuadran, dan Identitas Trigonometri}
+Pada segitiga siku-siku dengan sudut $\alpha$: $\sin \alpha = \frac{\text{depan}}{\text{miring}}$, $\cos \alpha = \frac{\text{samping}}{\text{miring}}$, dan $\tan \alpha = \frac{\text{depan}}{\text{samping}}$.
+\begin{itemize}
+    \item \textbf{Tanda Kuadran:} Kuadran I ($0^\circ-90^\circ$): Semua ($+$); Kuadran II ($90^\circ-180^\circ$): $\sin$ ($+$); Kuadran III ($180^\circ-270^\circ$): $\tan$ ($+$); Kuadran IV ($270^\circ-360^\circ$): $\cos$ ($+$).
+\end{itemize}
+
+\begin{rumusbox}{Identitas Dasar, Aturan Sinus-Cosinus, dan Persamaan Trigonometri}
+\begin{enumerate}
+    \item \textbf{Identitas Pythagoras:} $\sin^2 x + \cos^2 x = 1$, \quad $1 + \tan^2 x = \sec^2 x$, \quad $1 + \cot^2 x = \csc^2 x$.
+    \item \textbf{Aturan Sinus:} Pada $\triangle ABC$ berlaku $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$.
+    \item \textbf{Aturan Cosinus:} $a^2 = b^2 + c^2 - 2bc \cos A$ (berlaku analog untuk $b^2$ dan $c^2$).
+    \item \textbf{Luas Segitiga:} $L = \dfrac{1}{2} ab \sin C$.
+    \item \textbf{Persamaan Trigonometri Dasar:}
+    \begin{itemize}
+        \item $\sin x = \sin \alpha \implies x = \alpha + k \cdot 360^\circ$ \quad atau \quad $x = (180^\circ - \alpha) + k \cdot 360^\circ$
+        \item $\cos x = \cos \alpha \implies x = \pm \alpha + k \cdot 360^\circ$
+        \item $\tan x = \tan \alpha \implies x = \alpha + k \cdot 180^\circ$
+    \end{itemize}
+\end{enumerate}
+\end{rumusbox}
+
+\section{Grafik Fungsi Trigonometri Dasar}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=6.5cm,
+    axis lines=middle,
+    xlabel={$x$ (derajat)}, ylabel={$y$},
+    xmin=-20, xmax=380,
+    ymin=-1.4, ymax=1.4,
+    xtick={0, 90, 180, 270, 360},
+    ytick={-1, 0, 1},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+    legend pos=north east,
+    title={\textbf{Perbandingan Grafik $y = \sin x$ dan $y = \cos x$ pada Interval $[0^\circ, 360^\circ]$}}
+]
+\addplot[domain=0:360, samples=100, color=primarycolor, very thick] {sin(x)};
+\addlegendentry{$y = \sin x$}
+
+\addplot[domain=0:360, samples=100, color=accentcolor, very thick, dashed] {cos(x)};
+\addlegendentry{$y = \cos x$}
+\end{axis}
+\end{tikzpicture}
+\caption{Grafik fungsi $y = \sin x$ dan $y = \cos x$ dengan amplitudo $A = 1$ dan periode $T = 360^\circ$.}
+\end{figure}
+
+\begin{contohbox}{Contoh Soal Bab 6}
+\textbf{Soal:} Pada $\triangle ABC$, diketahui panjang sisi $b = 8\text{ cm}$, sisi $c = 5\text{ cm}$, dan besar $\angle A = 60^\circ$. Tentukan panjang sisi $a$ dan luas $\triangle ABC$! \\
+\textbf{Pembahasan:}
+\begin{itemize}
+    \item $a^2 = b^2 + c^2 - 2bc \cos A = 8^2 + 5^2 - 2(8)(5)\cos 60^\circ = 64 + 25 - 80\left(\frac{1}{2}\right) = 89 - 40 = 49 \Rightarrow \mathbf{a = 7\text{ cm}}$.
+    \item $\text{Luas } \triangle ABC = \dfrac{1}{2} bc \sin A = \dfrac{1}{2} (8)(5) \sin 60^\circ = 20 \left(\dfrac{1}{2}\sqrt{3}\right) = \mathbf{10\sqrt{3}\text{ cm}^2}$.
+\end{itemize}
+\vspace{0.2cm}
+\textbf{Soal 2:} Tentukan himpunan penyelesaian dari persamaan trigonometri $2 \cos x - \sqrt{3} = 0$ untuk interval $0^\circ \leq x \leq 360^\circ$! \\
+\textbf{Pembahasan:} \\
+$2 \cos x - \sqrt{3} = 0 \Rightarrow \cos x = \dfrac{1}{2}\sqrt{3} = \cos 30^\circ$. \\
+Sesuai rumus persamaan cosinus, $x = \pm 30^\circ + k \cdot 360^\circ$:
+\begin{itemize}
+    \item Untuk $x = 30^\circ + k \cdot 360^\circ$ ($k = 0$): $\mathbf{x = 30^\circ}$.
+    \item Untuk $x = -30^\circ + k \cdot 360^\circ$ ($k = 1$): $\mathbf{x = 330^\circ}$.
+\end{itemize}
+Jadi, $\mathbf{HP = \{30^\circ, 330^\circ\}}$.
+\end{contohbox}
+
+% ==============================================================================
+% BAB 7: BANK SOAL DRILL EVALUASI (120 SOAL PILIHAN GANDA)
+% ==============================================================================
+\chapter{Bank Soal Drill Evaluasi (120 Soal Pilihan Ganda)}
+\textit{Petunjuk: Pilihlah satu jawaban yang paling tepat (A, B, C, D, atau E) untuk setiap soal berikut!}
+
+% ------------------------------------------------------------------------------
+% DRILL BAB 1: LINGKARAN (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Drill Soal Bab 1: Lingkaran (20 Soal)}
+
+\begin{enumerate}
+    \item Panjang busur lingkaran dengan jari-jari $14\text{ cm}$ dan sudut pusat $90^\circ$ adalah \dots ($\pi = \frac{22}{7}$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $11\text{ cm}$
+        \item $22\text{ cm}$
+        \item $33\text{ cm}$
+        \item $44\text{ cm}$
+        \item $88\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Luas juring suatu lingkaran yang memiliki jari-jari $21\text{ cm}$ dan sudut pusat $60^\circ$ adalah \dots ($\pi = \frac{22}{7}$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $132\text{ cm}^2$
+        \item $231\text{ cm}^2$
+        \item $264\text{ cm}^2$
+        \item $462\text{ cm}^2$
+        \item $693\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika luas juring $AOB$ dengan sudut pusat $45^\circ$ adalah $77\text{ cm}^2$, maka panjang jari-jari lingkaran tersebut adalah \dots ($\pi = \frac{22}{7}$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $7\text{ cm}$
+        \item $10,5\text{ cm}$
+        \item $14\text{ cm}$
+        \item $21\text{ cm}$
+        \item $28\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Panjang busur sebuah lingkaran adalah $31,4\text{ cm}$. Jika sudut pusat yang menghadap busur tersebut $72^\circ$, maka panjang jari-jari lingkarannya adalah \dots ($\pi = 3,14$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $15\text{ cm}$
+        \item $20\text{ cm}$
+        \item $25\text{ cm}$
+        \item $30\text{ cm}$
+        \item $50\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Luas tembereng lingkaran yang berjari-jari $10\text{ cm}$ dengan sudut pusat $90^\circ$ adalah \dots ($\pi = 3,14$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $28,5\text{ cm}^2$
+        \item $31,4\text{ cm}^2$
+        \item $50\text{ cm}^2$
+        \item $78,5\text{ cm}^2$
+        \item $128,5\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Pada sebuah lingkaran berpusat di $O$, titik $A, B,$ dan $C$ terletak pada keliling lingkaran. Jika besar sudut pusat $\angle AOB = 116^\circ$, maka besar sudut keliling $\angle ACB$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $48^\circ$
+        \item $58^\circ$
+        \item $64^\circ$
+        \item $116^\circ$
+        \item $232^\circ$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Segi empat tali busur $ABCD$ terletak di dalam lingkaran. Jika $\angle A = 85^\circ$ dan $\angle B = 110^\circ$, maka selisih antara $\angle C$ dan $\angle D$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $15^\circ$
+        \item $20^\circ$
+        \item $25^\circ$
+        \item $30^\circ$
+        \item $35^\circ$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Panjang tali busur $AB$ pada lingkaran berjari-jari $13\text{ cm}$ adalah $24\text{ cm}$. Panjang apotema dari pusat lingkaran ke tali busur $AB$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $5\text{ cm}$
+        \item $6\text{ cm}$
+        \item $8\text{ cm}$
+        \item $10\text{ cm}$
+        \item $12\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Dua buah lingkaran masing-masing berjari-jari $15\text{ cm}$ dan $8\text{ cm}$. Jika jarak kedua titik pusatnya $25\text{ cm}$, maka panjang garis singgung persekutuan luarnya adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $20\text{ cm}$
+        \item $21\text{ cm}$
+        \item $22\text{ cm}$
+        \item $24\text{ cm}$
+        \item $26\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jarak pusat dua buah lingkaran adalah $17\text{ cm}$. Jika panjang jari-jari kedua lingkaran masing-masing $5\text{ cm}$ dan $3\text{ cm}$, maka panjang garis singgung persekutuan dalamnya adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $12\text{ cm}$
+        \item $13\text{ cm}$
+        \item $14\text{ cm}$
+        \item $15\text{ cm}$
+        \item $16\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Pusat dan jari-jari lingkaran dengan persamaan $x^2 + y^2 - 6x + 8y - 11 = 0$ berturut-turut adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $(3, -4)$ dan $6$
+        \item $(-3, 4)$ dan $6$
+        \item $(3, -4)$ dan $36$
+        \item $(6, -8)$ dan $6$
+        \item $(-6, 8)$ dan $11$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Persamaan lingkaran yang berpusat di $(-2, 5)$ dan melalui titik $(1, 1)$ adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $(x + 2)^2 + (y - 5)^2 = 25$
+        \item $(x - 2)^2 + (y + 5)^2 = 25$
+        \item $(x + 2)^2 + (y - 5)^2 = 5$
+        \item $(x + 2)^2 + (y + 5)^2 = 25$
+        \item $(x - 1)^2 + (y - 1)^2 = 25$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Pada lingkaran berpusat di $O$, perbandingan panjang busur $AB$ dan busur $CD$ adalah $3 : 5$. Jika luas juring $AOB = 45\text{ cm}^2$, maka luas juring $COD$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $27\text{ cm}^2$
+        \item $60\text{ cm}^2$
+        \item $75\text{ cm}^2$
+        \item $90\text{ cm}^2$
+        \item $125\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sebuah roda sepeda memiliki diameter $56\text{ cm}$. Jika roda tersebut berputar sebanyak $500$ kali, maka jarak yang ditempuh sepeda adalah \dots ($\pi = \frac{22}{7}$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $440\text{ m}$
+        \item $880\text{ m}$
+        \item $1.100\text{ m}$
+        \item $1.760\text{ m}$
+        \item $8.800\text{ m}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Keliling sebuah juring lingkaran dengan sudut pusat $120^\circ$ dan jari-jari $21\text{ cm}$ adalah \dots ($\pi = \frac{22}{7}$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $44\text{ cm}$
+        \item $65\text{ cm}$
+        \item $86\text{ cm}$
+        \item $107\text{ cm}$
+        \item $132\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Persamaan garis singgung lingkaran $x^2 + y^2 = 25$ di titik $(3, -4)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $3x - 4y = 25$
+        \item $3x + 4y = 25$
+        \item $4x - 3y = 25$
+        \item $3x - 4y = 5$
+        \item $-3x + 4y = 25$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $AB$ adalah diameter lingkaran berpusat di $O$. Titik $C$ berada pada lingkaran sehingga besar $\angle CAB = 32^\circ$. Besar $\angle CBA$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $32^\circ$
+        \item $48^\circ$
+        \item $58^\circ$
+        \item $64^\circ$
+        \item $90^\circ$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Luas tembereng lingkaran dengan jari-jari $12\text{ cm}$ dan sudut pusat $60^\circ$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $(24\pi - 36\sqrt{3})\text{ cm}^2$
+        \item $(24\pi - 36)\text{ cm}^2$
+        \item $(12\pi - 36\sqrt{3})\text{ cm}^2$
+        \item $(24\pi - 72\sqrt{3})\text{ cm}^2$
+        \item $(36\pi - 24\sqrt{3})\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Kedudukan titik $P(4, 2)$ terhadap lingkaran $x^2 + y^2 = 25$ adalah \dots
+    \begin{enumerate}
+        \item Terletak tepat pada lingkaran
+        \item Terletak di dalam lingkaran
+        \item Terletak di luar lingkaran
+        \item Merupakan titik pusat lingkaran
+        \item Tidak dapat ditentukan
+    \end{enumerate}
+
+    \item Tiga buah pipa paralon masing-masing berjari-jari $7\text{ cm}$ diikat erat menjadi satu ikatan berbentuk segitiga. Panjang tali minimal yang dibutuhkan untuk mengikat ketiga pipa tersebut adalah \dots ($\pi = \frac{22}{7}$)
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $44\text{ cm}$
+        \item $58\text{ cm}$
+        \item $72\text{ cm}$
+        \item $86\text{ cm}$
+        \item $100\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% DRILL BAB 2: FUNGSI (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Drill Soal Bab 2: Fungsi, Komposisi, & Invers (20 Soal)}
+
+\begin{enumerate}
+    \item Daerah asal (domain) alami dari fungsi rasional $f(x) = \dfrac{3x + 1}{2x - 8}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{x \mid x \neq 4, x \in \mathbb{R}\}$
+        \item $\{x \mid x \neq -4, x \in \mathbb{R}\}$
+        \item $\{x \mid x > 4, x \in \mathbb{R}\}$
+        \item $\{x \mid x \neq \frac{1}{3}, x \in \mathbb{R}\}$
+        \item $\{x \mid x \in \mathbb{R}\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Daerah asal (domain) dari fungsi irasional $g(x) = \sqrt{3x - 12}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{x \mid x > 4, x \in \mathbb{R}\}$
+        \item $\{x \mid x \geq 4, x \in \mathbb{R}\}$
+        \item $\{x \mid x \leq 4, x \in \mathbb{R}\}$
+        \item $\{x \mid x \geq -4, x \in \mathbb{R}\}$
+        \item $\{x \mid x \geq 3, x \in \mathbb{R}\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Daerah hasil (range) dari fungsi kuadrat $f(x) = x^2 - 4x + 7$ dengan domain $D_f = \{x \mid x \in \mathbb{R}\}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{y \mid y \geq 3, y \in \mathbb{R}\}$
+        \item $\{y \mid y \leq 3, y \in \mathbb{R}\}$
+        \item $\{y \mid y \geq 2, y \in \mathbb{R}\}$
+        \item $\{y \mid y \geq 7, y \in \mathbb{R}\}$
+        \item $\{y \mid y \geq -3, y \in \mathbb{R}\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui himpunan $A = \{1, 2, 3\}$ sebagai domain dan $B = \{2, 4, 6, 8, 10\}$ sebagai kodomain. Jika relasi fungsi $f : A \to B$ dirumuskan oleh $f(x) = 2x + 2$, maka daerah hasil (range) dari $f$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{2, 4, 6\}$
+        \item $\{4, 6, 8\}$
+        \item $\{2, 4, 6, 8\}$
+        \item $\{4, 6, 8, 10\}$
+        \item $\{2, 4, 6, 8, 10\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Daerah asal fungsi $h(x) = \sqrt{16 - x^2}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{x \mid -4 \leq x \leq 4\}$
+        \item $\{x \mid x \leq -4 \text{ atau } x \geq 4\}$
+        \item $\{x \mid 0 \leq x \leq 4\}$
+        \item $\{x \mid -4 < x < 4\}$
+        \item $\{x \mid x \leq 16\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $f(x) = 2x + 5$ dan $g(x) = 3x - 4$. Rumus fungsi $(f + g)(x) - 2f(x)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $x - 4$
+        \item $x + 4$
+        \item $-x - 4$
+        \item $x - 9$
+        \item $5x + 1$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $f(x) = x^2 - 3x + 2$ dan $g(x) = 2x - 1$, maka rumus fungsi komposisi $(f \circ g)(x)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $4x^2 - 10x + 6$
+        \item $4x^2 - 2x + 6$
+        \item $2x^2 - 6x + 3$
+        \item $4x^2 - 10x + 4$
+        \item $4x^2 + 2x + 6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $f(x) = 4x - 3$ dan $g(x) = x^2 + 2x - 5$. Nilai dari $(g \circ f)(2)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $25$
+        \item $30$
+        \item $32$
+        \item $35$
+        \item $40$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $(f \circ g)(x) = 6x - 5$ dan $f(x) = 2x + 1$. Rumus fungsi $g(x)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $3x - 3$
+        \item $3x - 2$
+        \item $3x + 3$
+        \item $3x - 6$
+        \item $2x - 3$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $(f \circ g)(x) = 4x^2 + 8x - 3$ dan $g(x) = 2x + 1$. Rumus fungsi $f(x)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $x^2 + 2x - 6$
+        \item $x^2 + 2x - 4$
+        \item $x^2 - 2x - 4$
+        \item $2x^2 + 4x - 5$
+        \item $x^2 + 4x - 4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Fungsi invers dari $f(x) = \dfrac{5x - 3}{2}$ adalah $f^{-1}(x) = \dots$
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\dfrac{2x + 3}{5}$
+        \item $\dfrac{2x - 3}{5}$
+        \item $\dfrac{5x + 3}{2}$
+        \item $\dfrac{3x + 2}{5}$
+        \item $\dfrac{2x + 5}{3}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui fungsi rasional $f(x) = \dfrac{3x + 4}{2x - 5}$ dengan $x \neq \frac{5}{2}$. Invers dari fungsi $f(x)$ adalah $f^{-1}(x) = \dots$
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\dfrac{5x + 4}{2x - 3}$
+        \item $\dfrac{5x - 4}{2x + 3}$
+        \item $\dfrac{-5x + 4}{2x + 3}$
+        \item $\dfrac{3x - 4}{2x + 5}$
+        \item $\dfrac{2x + 4}{5x - 3}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $f(x) = \dfrac{2x - 1}{x + 3}$, maka nilai dari $f^{-1}(5)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-\frac{16}{3}$
+        \item $-\frac{14}{3}$
+        \item $\frac{14}{3}$
+        \item $\frac{16}{3}$
+        \item $3$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $f(x) = 3x + 1$ dan $g(x) = x - 4$. Nilai dari $(f \circ g)^{-1}(7)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $2$
+        \item $4$
+        \item $6$
+        \item $8$
+        \item $10$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $f(2x - 1) = 6x + 5$, maka nilai dari $f(3)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $11$
+        \item $14$
+        \item $17$
+        \item $20$
+        \item $23$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Suatu pabrik kertas berbahan dasar kayu memproduksi kertas melalui dua tahap. Tahap pertama menggunakan mesin I yang menghasilkan bahan kertas setengah jadi dengan fungsi $f(x) = 0,8x - 2$. Tahap kedua menggunakan mesin II yang menghasilkan kertas jadi dengan fungsi $g(x) = 0,5x + 3$, dengan $x$ adalah banyak kayu dalam ton. Jika tersedia $50$ ton kayu, banyak kertas jadi yang dihasilkan adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $19$ ton
+        \item $20$ ton
+        \item $21$ ton
+        \item $22$ ton
+        \item $24$ ton
+    \end{enumerate}
+    \end{multicols}
+
+    \item Daerah asal alami dari fungsi $f(x) = \dfrac{x + 2}{\sqrt{x - 3}}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{x \mid x \geq 3, x \in \mathbb{R}\}$
+        \item $\{x \mid x > 3, x \in \mathbb{R}\}$
+        \item $\{x \mid x \neq 3, x \in \mathbb{R}\}$
+        \item $\{x \mid x > -2, x \in \mathbb{R}\}$
+        \item $\{x \mid x \geq -2, x \in \mathbb{R}\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $f(x) = x^2 + 4x - 5$ untuk $x \geq -2$. Rumus fungsi invers $f^{-1}(x)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $-2 + \sqrt{x + 9}$
+        \item $-2 - \sqrt{x + 9}$
+        \item $2 + \sqrt{x + 9}$
+        \item $-2 + \sqrt{x - 9}$
+        \item $2 + \sqrt{x - 5}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $f(x) = \dfrac{x}{x - 1}$, maka hasil dari $(f \circ f)(x)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $x$
+        \item $\dfrac{x}{x - 1}$
+        \item $\dfrac{1}{x}$
+        \item $x - 1$
+        \item $1$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $f(x) = 2x - 3$, $g(x) = x + 4$, dan $h(x) = x^2$. Nilai dari $(h \circ g \circ f)(1)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $4$
+        \item $9$
+        \item $16$
+        \item $25$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% DRILL BAB 3: SPLTV (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Drill Soal Bab 3: SPLTV (20 Soal)}
+
+\begin{enumerate}
+    \item Himpunan penyelesaian dari SPLTV $\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{(1, 2, 3)\}$
+        \item $\{(3, 2, 1)\}$
+        \item $\{(2, 1, 3)\}$
+        \item $\{(1, 3, 2)\}$
+        \item $\{(2, 3, 1)\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui sistem persamaan $\begin{cases} 2x + y - z = 3 \\ x + y + z = 1 \\ x - 2y - 3z = 4 \end{cases}$. Nilai dari $x + 2y + 3z$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-5$
+        \item $-3$
+        \item $-1$
+        \item $1$
+        \item $3$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $(x, y, z)$ merupakan penyelesaian dari $\begin{cases} x + 2y + 3z = 14 \\ 2x + y + z = 7 \\ 3x + 3y + 2z = 15 \end{cases}$, maka nilai $x \cdot y \cdot z$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4$
+        \item $6$
+        \item $8$
+        \item $12$
+        \item $18$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $\begin{cases} x + y = 7 \\ y + z = 9 \\ x + z = 8 \end{cases}$. Nilai dari $x + y + z$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $10$
+        \item $12$
+        \item $14$
+        \item $16$
+        \item $24$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Berdasarkan sistem persamaan pada Soal Nomor 4 di atas, nilai dari $2x - y + 3z$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $15$
+        \item $17$
+        \item $19$
+        \item $21$
+        \item $23$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Penyelesaian dari SPLTV pecahan $\begin{cases} \frac{1}{x} + \frac{1}{y} + \frac{1}{z} = 6 \\ \frac{2}{x} - \frac{1}{y} + \frac{1}{z} = 3 \\ \frac{1}{x} + \frac{2}{y} - \frac{1}{z} = 2 \end{cases}$ adalah $(x, y, z)$. Nilai $6xyz$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{6}$
+        \item $\frac{1}{3}$
+        \item $\frac{1}{2}$
+        \item $1$
+        \item $6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Ali, Budi, dan Cici berbelanja di toko alat tulis yang sama. Ali membeli 2 buku, 1 pensil, dan 1 penghapus seharga Rp14.000,00. Budi membeli 1 buku, 2 pensil, dan 1 penghapus seharga Rp11.000,00. Cici membeli 1 buku, 1 pensil, dan 2 penghapus seharga Rp10.000,00. Harga 1 buku tulis adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Rp2.000,00
+        \item Rp3.000,00
+        \item Rp4.000,00
+        \item Rp5.000,00
+        \item Rp6.000,00
+    \end{enumerate}
+    \end{multicols}
+
+    \item Berdasarkan cerita pada Soal Nomor 7 di atas, jika Dedi membeli 3 buku, 2 pensil, dan 1 penghapus di toko tersebut, uang yang harus dibayar Dedi adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Rp20.000,00
+        \item Rp21.000,00
+        \item Rp22.000,00
+        \item Rp23.000,00
+        \item Rp24.000,00
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jumlah tiga bilangan adalah $45$. Bilangan pertama ditambah bilangan kedua sama dengan dua kali bilangan ketiga. Selisih bilangan pertama dan kedua adalah $6$. Bilangan terbesar di antara ketiga bilangan tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $15$
+        \item $18$
+        \item $20$
+        \item $21$
+        \item $24$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sebuah bilangan terdiri atas 3 angka. Jumlah ketiga angkanya adalah $16$. Jumlah angka pertama dan kedua sama dengan angka ketiga dikurangi $2$. Jika angka kedua dan ketiga dipertukarkan, bilangan tersebut bertambah $27$. Bilangan mula-mula tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $349$
+        \item $439$
+        \item $358$
+        \item $529$
+        \item $259$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui fungsi kuadrat $f(x) = ax^2 + bx + c$ melalui titik $(1, 4)$, $(2, 9)$, dan $(-1, 6)$. Nilai dari $a + b + c$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $2$
+        \item $4$
+        \item $6$
+        \item $8$
+        \item $10$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jumlah umur ayah, ibu, dan anak adalah $80$ tahun. Lima tahun yang lalu, umur ayah sama dengan umur ibu ditambah $4$ tahun, dan umur ibu sama dengan tiga kali umur anak. Umur anak sekarang adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $12$ tahun
+        \item $14$ tahun
+        \item $15$ tahun
+        \item $16$ tahun
+        \item $18$ tahun
+    \end{enumerate}
+    \end{multicols}
+
+    \item Keliling sebuah segitiga $ABC$ adalah $36\text{ cm}$. Panjang sisi $AB$ adalah $2\text{ cm}$ lebih panjang dari sisi $BC$, sedangkan panjang sisi $AC$ adalah $4\text{ cm}$ lebih pendek dari jumlah panjang $AB$ dan $BC$. Panjang sisi terpendek segitiga tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $8\text{ cm}$
+        \item $9\text{ cm}$
+        \item $10\text{ cm}$
+        \item $11\text{ cm}$
+        \item $12\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $\begin{cases} 3x - y + 2z = 15 \\ 2x + y + z = 13 \\ 3x + 2y + 2z = 24 \end{cases}$, maka nilai dari $z - x$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $5$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Tiga tukang cat A, B, dan C bekerja bersama-sama mengecat sebuah gedung dan selesai dalam waktu $4$ hari. Jika A dan B bekerja bersama, selesai dalam $6$ hari. Jika B dan C bekerja bersama, selesai dalam $8$ hari. Jika A dan C bekerja bersama, pekerjaan tersebut akan selesai dalam waktu \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4,5$ hari
+        \item $4,8$ hari
+        \item $5$ hari
+        \item $5,2$ hari
+        \item $6$ hari
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $\begin{cases} x + y + 2z = 9 \\ 2x + 4y - 3z = 1 \\ 3x + 6y - 5z = 0 \end{cases}$. Nilai dari $x^2 + y^2 + z^2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $10$
+        \item $12$
+        \item $14$
+        \item $16$
+        \item $18$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Perbandingan uang Adi, Beni, dan Candra adalah $2 : 3 : 5$. Jika selisih uang Candra dan Adi adalah Rp90.000,00, maka jumlah uang mereka bertiga adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Rp240.000,00
+        \item Rp270.000,00
+        \item Rp300.000,00
+        \item Rp330.000,00
+        \item Rp360.000,00
+    \end{enumerate}
+    \end{multicols}
+
+    \item Besar sudut-sudut dalam sebuah segitiga adalah $x^\circ$, $y^\circ$, dan $z^\circ$. Jika $y = 2x$ dan $z = x + 20^\circ$, maka besar sudut $z$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $40^\circ$
+        \item $50^\circ$
+        \item $60^\circ$
+        \item $70^\circ$
+        \item $80^\circ$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Agar sistem persamaan $\begin{cases} x + y + z = 4 \\ 2x - y + 3z = 9 \\ 3x + ky + 4z = 13 \end{cases}$ memiliki tak hingga banyak penyelesaian, nilai $k$ haruslah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-2$
+        \item $-1$
+        \item $0$
+        \item $1$
+        \item $2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sebuah kios buah menjual 3 jenis paket buah. Paket I berisi 2 kg apel, 1 kg jeruk, dan 1 kg mangga seharga Rp65.000,00. Paket II berisi 1 kg apel, 2 kg jeruk, dan 1 kg mangga seharga Rp55.000,00. Paket III berisi 1 kg apel, 1 kg jeruk, dan 2 kg mangga seharga Rp60.000,00. Harga 1 kg mangga adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item Rp10.000,00
+        \item Rp15.000,00
+        \item Rp20.000,00
+        \item Rp25.000,00
+        \item Rp30.000,00
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% DRILL BAB 4: POLINOMIAL (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Drill Soal Bab 4: Polinomial / Suku Banyak (20 Soal)}
+
+\begin{enumerate}
+    \item Derajat polinomial hasil perkalian $(x^3 - 2x + 5)(x^2 + 3x - 1)^2$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $5$
+        \item $6$
+        \item $7$
+        \item $8$
+        \item $12$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai polinomial $P(x) = 3x^4 - 2x^3 + 5x^2 - 4x + 7$ untuk $x = -1$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $9$
+        \item $13$
+        \item $17$
+        \item $21$
+        \item $25$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Koefisien variabel $x^3$ pada penjabaran polinomial $(2x^2 - 3x + 1)(x^2 + 4x - 2)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-5$
+        \item $5$
+        \item $8$
+        \item $11$
+        \item $-11$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika identitas polinomial $\dfrac{5x - 1}{(x - 1)(x + 2)} \equiv \dfrac{A}{x - 1} + \dfrac{B}{x + 2}$ berlaku untuk semua $x \neq 1, -2$, maka nilai $A - B$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-2$
+        \item $-1$
+        \item $1$
+        \item $2$
+        \item $5$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Hasil bagi dan sisa pembagian polinomial $P(x) = 2x^3 + 5x^2 - 4x - 7$ oleh $(x + 3)$ berturut-turut adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $2x^2 - x - 1$ dan $-4$
+        \item $2x^2 - x - 1$ dan $4$
+        \item $2x^2 + 11x + 29$ dan $80$
+        \item $2x^2 - x + 1$ dan $-10$
+        \item $x^2 - x - 1$ dan $-4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sisa pembagian polinomial $P(x) = 4x^3 - 8x^2 + 3x + 5$ oleh $(2x - 1)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $3$
+        \item $4$
+        \item $5$
+        \item $6$
+        \item $7$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Polinomial $P(x) = x^4 - 3x^3 + px^2 + 5x - 6$ jika dibagi oleh $(x - 2)$ bersisa $8$. Nilai $p$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-2$
+        \item $-1$
+        \item $0$
+        \item $1$
+        \item $2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika polinomial $f(x) = 2x^3 + ax^2 + bx - 6$ habis dibagi oleh $(x - 1)$ dan $(x + 2)$, maka nilai $a + b$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-4$
+        \item $-2$
+        \item $2$
+        \item $4$
+        \item $6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Suatu polinomial $P(x)$ jika dibagi $(x - 1)$ sisanya $4$, dan jika dibagi $(x + 3)$ sisanya $-8$. Sisa pembagian $P(x)$ oleh $(x^2 + 2x - 3)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $3x + 1$
+        \item $3x - 1$
+        \item $-3x + 7$
+        \item $2x + 2$
+        \item $4x$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Salah satu faktor linear dari polinomial $P(x) = x^3 - 4x^2 + x + 6$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $(x - 1)$
+        \item $(x + 2)$
+        \item $(x - 3)$
+        \item $(x + 3)$
+        \item $(x - 6)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Banyak akar-akar real dari persamaan polinomial $x^3 - 6x^2 + 11x - 6 = 0$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $0$
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $x_1, x_2,$ dan $x_3$ adalah akar-akar persamaan polinomial $2x^3 - 8x^2 + 5x + 6 = 0$, maka nilai dari $x_1 + x_2 + x_3$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-4$
+        \item $-3$
+        \item $\frac{5}{2}$
+        \item $3$
+        \item $4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Berdasarkan persamaan polinomial pada Soal Nomor 12 di atas, nilai dari $x_1 \cdot x_2 \cdot x_3$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-4$
+        \item $-3$
+        \item $\frac{5}{2}$
+        \item $3$
+        \item $4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sisa pembagian $P(x) = x^4 + 2x^3 - 5x^2 + 3x - 1$ oleh $(x^2 - 1)$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $5x - 5$
+        \item $5x + 5$
+        \item $-5x + 5$
+        \item $3x - 3$
+        \item $2x - 2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $(x - 3)$ adalah faktor dari $P(x) = x^3 - kx^2 + 5x - 6$, maka faktor linear lainnya adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $(x - 1)$ dan $(x - 2)$
+        \item $(x + 1)$ dan $(x - 2)$
+        \item $(x - 1)$ dan $(x + 2)$
+        \item $(x + 1)$ dan $(x + 2)$
+        \item $(x - 2)$ dan $(x - 4)$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui polinomial $P(x) = 3x^3 - 4x^2 - 5x + 2$ dibagi oleh $(3x - 1)$. Hasil baginya adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $x^2 - x - 2$
+        \item $3x^2 - 3x - 6$
+        \item $x^2 + x - 2$
+        \item $x^2 - x + 2$
+        \item $3x^2 + 3x - 6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Suatu polinomial $f(x)$ jika dibagi $(x - 2)$ bersisa $5$, dan $g(x)$ jika dibagi $(x - 2)$ bersisa $-3$. Sisa pembagian polinomial $H(x) = 2f(x) - 3g(x)$ oleh $(x - 2)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $11$
+        \item $16$
+        \item $19$
+        \item $21$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Akar-akar persamaan $x^3 - 7x^2 + px - 8 = 0$ membentuk barisan geometri. Nilai $p$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $7$
+        \item $10$
+        \item $12$
+        \item $14$
+        \item $16$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sisa pembagian $x^{2026} + 3x^{2025} - 2x + 5$ oleh $(x + 1)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $3$
+        \item $5$
+        \item $7$
+        \item $9$
+        \item $11$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sebuah kotak tanpa tutup dibuat dari selembar karton persegi berukuran $12\text{ cm} \times 12\text{ cm}$ dengan memotong persegi berukuran $x\text{ cm}$ di setiap sudutnya lalu melipatnya. Polinomial yang menyatakan volume kotak tersebut adalah \dots
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item $V(x) = 4x^3 - 48x^2 + 144x$
+        \item $V(x) = x^3 - 24x^2 + 144x$
+        \item $V(x) = 4x^3 - 24x^2 + 144x$
+        \item $V(x) = x^3 - 12x^2 + 144x$
+        \item $V(x) = 4x^3 + 48x^2 + 144x$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% DRILL BAB 5: MATRIKS (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Drill Soal Bab 5: Matriks (20 Soal)}
+
+\begin{enumerate}
+    \item Diketahui matriks $A = \begin{pmatrix} 2x - 1 & 4 \\ 3 & y + 2 \end{pmatrix}$ dan $B = \begin{pmatrix} 7 & 4 \\ 3 & 5 \end{pmatrix}$. Jika $A = B$, maka nilai $x + y$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $5$
+        \item $6$
+        \item $7$
+        \item $8$
+        \item $9$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $P = \begin{pmatrix} 3 & -2 \\ 5 & 1 \end{pmatrix}$ dan $Q = \begin{pmatrix} -1 & 4 \\ 2 & 3 \end{pmatrix}$, maka matriks $2P - Q^T$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 7 & -6 \\ 6 & -1 \end{pmatrix}$
+        \item $\begin{pmatrix} 7 & -8 \\ 8 & -1 \end{pmatrix}$
+        \item $\begin{pmatrix} 5 & -6 \\ 6 & -1 \end{pmatrix}$
+        \item $\begin{pmatrix} 7 & -2 \\ 12 & 5 \end{pmatrix}$
+        \item $\begin{pmatrix} 5 & -8 \\ 8 & -1 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Hasil perkalian matriks $\begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 5 & 2 \\ -1 & 3 \end{pmatrix}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 11 & 1 \\ 11 & 18 \end{pmatrix}$
+        \item $\begin{pmatrix} 9 & 7 \\ 19 & 6 \end{pmatrix}$
+        \item $\begin{pmatrix} 11 & 7 \\ 11 & 18 \end{pmatrix}$
+        \item $\begin{pmatrix} 10 & -2 \\ -3 & 12 \end{pmatrix}$
+        \item $\begin{pmatrix} 11 & 1 \\ 19 & 18 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Determinan dari matriks $M = \begin{pmatrix} 6 & -4 \\ 5 & -2 \end{pmatrix}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-32$
+        \item $-8$
+        \item $8$
+        \item $12$
+        \item $32$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Agar matriks $K = \begin{pmatrix} 2x & 6 \\ 4 & x + 1 \end{pmatrix}$ merupakan matriks singular (tidak memiliki invers), nilai $x$ yang memenuhi adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-4$ atau $3$
+        \item $-3$ atau $4$
+        \item $-6$ atau $2$
+        \item $-2$ atau $6$
+        \item $3$ atau $4$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Invers dari matriks $A = \begin{pmatrix} 5 & 2 \\ 7 & 3 \end{pmatrix}$ adalah $A^{-1} = \dots$
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 3 & -2 \\ -7 & 5 \end{pmatrix}$
+        \item $\begin{pmatrix} -3 & 2 \\ 7 & -5 \end{pmatrix}$
+        \item $\begin{pmatrix} 3 & 2 \\ 7 & 5 \end{pmatrix}$
+        \item $\begin{pmatrix} 5 & -2 \\ -7 & 3 \end{pmatrix}$
+        \item $\begin{pmatrix} 3 & -7 \\ -2 & 5 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Determinan dari matriks ordo $3 \times 3$, $B = \begin{pmatrix} 2 & 1 & 3 \\ 0 & 4 & -1 \\ 1 & 2 & 2 \end{pmatrix}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $3$
+        \item $5$
+        \item $7$
+        \item $9$
+        \item $11$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui matriks $A = \begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix}$ dan $B = \begin{pmatrix} 5 & 1 \\ 7 & 2 \end{pmatrix}$. Matriks $X$ yang memenuhi $AX = B$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 1 & -1 \\ 1 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 1 \\ -1 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 3 & -1 \\ 1 & 2 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ dan $B = \begin{pmatrix} 4 & 3 \\ 1 & 1 \end{pmatrix}$. Nilai dari $\det(AB)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $5$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, maka matriks $A^2 - 5A - 2I$ (dengan $I$ matriks identitas) adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+        \item $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} -2 & 0 \\ 0 & -2 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui matriks $A$ berordo $3 \times 2$, $B$ berordo $2 \times 4$, dan $C$ berordo $4 \times 5$. Ordo dari hasil perkalian matriks $(AB)C$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $3 \times 4$
+        \item $2 \times 5$
+        \item $3 \times 5$
+        \item $5 \times 3$
+        \item $3 \times 2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $\begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 11 \\ 4 \end{pmatrix}$, maka nilai $x + y$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$
+        \item $2$
+        \item $3$
+        \item $4$
+        \item $5$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $\det(A) = 4$ dan $\det(B) = -3$ untuk matriks persegi $A$ dan $B$ berordo $2 \times 2$. Nilai dari $\det(2A \cdot B^{-1})$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-\frac{8}{3}$
+        \item $-\frac{16}{3}$
+        \item $\frac{16}{3}$
+        \item $-16$
+        \item $-48$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $A = \begin{pmatrix} \cos \alpha & -\sin \alpha \\ \sin \alpha & \cos \alpha \end{pmatrix}$, maka nilai $\det(A)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-1$
+        \item $0$
+        \item $1$
+        \item $\cos 2\alpha$
+        \item $\sin 2\alpha$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $P = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$ dan $Q = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$. Nilai dari $(PQ)^{-1}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 7 & -7 \\ -1 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 2 & -7 \\ -1 & 4 \end{pmatrix}$
+        \item $\begin{pmatrix} 7 & -2 \\ -1 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 2 & -3 \\ -1 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Matriks $X$ berordo $2 \times 2$ yang memenuhi persamaan $X \begin{pmatrix} 4 & 1 \\ 3 & 1 \end{pmatrix} = \begin{pmatrix} 5 & 2 \\ 1 & 0 \end{pmatrix}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} -1 & 3 \\ 1 & -3 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & -3 \\ -1 & 3 \end{pmatrix}$
+        \item $\begin{pmatrix} -1 & 3 \\ 1 & 3 \end{pmatrix}$
+        \item $\begin{pmatrix} 3 & -1 \\ -3 & 1 \end{pmatrix}$
+        \item $\begin{pmatrix} -1 & -3 \\ 1 & 3 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Trace matriks (jumlah elemen diagonal utama) dari matriks $C = \begin{pmatrix} 4 & 1 & 2 \\ -3 & 5 & 0 \\ 7 & 2 & -1 \end{pmatrix}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $6$
+        \item $8$
+        \item $9$
+        \item $10$
+        \item $12$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $A + B^T = \begin{pmatrix} 5 & 7 \\ 3 & 9 \end{pmatrix}$ dan $A - B^T = \begin{pmatrix} 1 & 3 \\ -1 & 5 \end{pmatrix}$. Matriks $B$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 3 & 5 \\ 1 & 7 \end{pmatrix}$
+        \item $\begin{pmatrix} 2 & 4 \\ 0 & 2 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+        \item $\begin{pmatrix} 4 & 4 \\ 4 & 4 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, maka matriks $A^{10}$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\begin{pmatrix} 1 & 10 \\ 0 & 1 \end{pmatrix}$
+        \item $\begin{pmatrix} 10 & 10 \\ 0 & 10 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+        \item $\begin{pmatrix} 1 & 100 \\ 0 & 1 \end{pmatrix}$
+        \item $\begin{pmatrix} 10 & 1 \\ 0 & 10 \end{pmatrix}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Penyelesaian sistem persamaan linear $2x + 3y = 8$ dan $x + 2y = 5$ menggunakan determinan matriks menghasilkan nilai $D_x$ dan $D_y$ berturut-turut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $1$ dan $2$
+        \item $2$ dan $1$
+        \item $-1$ dan $2$
+        \item $1$ dan $-2$
+        \item $3$ dan $2$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% DRILL BAB 6: TRIGONOMETRI (20 SOAL)
+% ------------------------------------------------------------------------------
+\section{Drill Soal Bab 6: Trigonometri (20 Soal)}
+
+\begin{enumerate}
+    \item Nilai dari $\sin 150^\circ + \cos 240^\circ - \tan 315^\circ$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-1$
+        \item $0$
+        \item $\frac{1}{2}$
+        \item $1$
+        \item $2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui $\sin \alpha = \frac{5}{13}$ dengan $\alpha$ berada di Kuadran II. Nilai dari $\cos \alpha + \tan \alpha$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $-\frac{209}{156}$
+        \item $-\frac{169}{156}$
+        \item $-\frac{79}{156}$
+        \item $\frac{79}{156}$
+        \item $\frac{209}{156}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Bentuk sederhana dari identitas trigonometri $\dfrac{1 - \cos^2 x}{\sin x \cdot \cos x}$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\sin x$
+        \item $\cos x$
+        \item $\tan x$
+        \item $\cot x$
+        \item $\sec x$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $(\sin x + \cos x)^2 - 2\sin x \cos x$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $0$
+        \item $1$
+        \item $2$
+        \item $\sin 2x$
+        \item $\cos 2x$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Pada $\triangle ABC$, diketahui $\angle A = 30^\circ$, $\angle B = 45^\circ$, dan panjang sisi $a = 8\text{ cm}$. Panjang sisi $b$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $4\sqrt{2}\text{ cm}$
+        \item $8\sqrt{2}\text{ cm}$
+        \item $8\sqrt{3}\text{ cm}$
+        \item $16\text{ cm}$
+        \item $16\sqrt{2}\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Pada $\triangle PQR$, diketahui panjang $p = 6\text{ cm}$, $q = 10\text{ cm}$, dan besar $\angle R = 60^\circ$. Panjang sisi $r$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\sqrt{66}\text{ cm}$
+        \item $2\sqrt{19}\text{ cm}$
+        \item $8\text{ cm}$
+        \item $2\sqrt{21}\text{ cm}$
+        \item $14\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Luas $\triangle ABC$ jika diketahui panjang sisi $a = 12\text{ cm}$, $b = 10\text{ cm}$, dan besar $\angle C = 150^\circ$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $30\text{ cm}^2$
+        \item $30\sqrt{2}\text{ cm}^2$
+        \item $30\sqrt{3}\text{ cm}^2$
+        \item $60\text{ cm}^2$
+        \item $120\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Diketahui panjang sisi-sisi $\triangle ABC$ adalah $a = 5\text{ cm}$, $b = 6\text{ cm}$, dan $c = 7\text{ cm}$. Nilai dari $\cos A$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{5}$
+        \item $\frac{2}{5}$
+        \item $\frac{3}{5}$
+        \item $\frac{5}{7}$
+        \item $\frac{19}{35}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari persamaan trigonometri $\sin x = \frac{1}{2}\sqrt{3}$ untuk interval $0^\circ \leq x \leq 360^\circ$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{60^\circ, 120^\circ\}$
+        \item $\{30^\circ, 150^\circ\}$
+        \item $\{60^\circ, 240^\circ\}$
+        \item $\{60^\circ, 300^\circ\}$
+        \item $\{120^\circ, 240^\circ\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari $\cos 2x = \frac{1}{2}$ untuk $0^\circ \leq x \leq 180^\circ$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{30^\circ, 150^\circ\}$
+        \item $\{60^\circ, 120^\circ\}$
+        \item $\{30^\circ, 60^\circ\}$
+        \item $\{15^\circ, 165^\circ\}$
+        \item $\{45^\circ, 135^\circ\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari persamaan $\tan(x - 15^\circ) = 1$ untuk $0^\circ \leq x \leq 360^\circ$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{60^\circ, 240^\circ\}$
+        \item $\{45^\circ, 225^\circ\}$
+        \item $\{30^\circ, 210^\circ\}$
+        \item $\{60^\circ, 150^\circ\}$
+        \item $\{75^\circ, 255^\circ\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Amplitudo dan periode dari fungsi trigonometri $f(x) = 3 \sin(2x - 30^\circ) + 1$ berturut-turut adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $3$ dan $180^\circ$
+        \item $3$ dan $360^\circ$
+        \item $4$ dan $180^\circ$
+        \item $2$ dan $120^\circ$
+        \item $3$ dan $90^\circ$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai maksimum dan nilai minimum dari fungsi $y = 4 \cos x - 2$ berturut-turut adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $2$ dan $-6$
+        \item $4$ dan $-4$
+        \item $6$ dan $-2$
+        \item $2$ dan $-4$
+        \item $4$ dan $-6$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sebuah tangga sepanjang $6\text{ meter}$ disandarkan pada dinding vertikal dan membentuk sudut $60^\circ$ dengan lantai mendatar. Tinggi ujung atas tangga dari lantai adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $3\text{ meter}$
+        \item $3\sqrt{2}\text{ meter}$
+        \item $3\sqrt{3}\text{ meter}$
+        \item $4\sqrt{3}\text{ meter}$
+        \item $6\sqrt{3}\text{ meter}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Dua kapal A dan B berangkat dari pelabuhan P yang sama. Kapal A berlayar dengan kecepatan $20\text{ km/jam}$ ke arah $030^\circ$, dan kapal B berlayar dengan kecepatan $30\text{ km/jam}$ ke arah $090^\circ$. Jarak kedua kapal setelah berlayar selama $2$ jam adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $20\sqrt{5}\text{ km}$
+        \item $20\sqrt{7}\text{ km}$
+        \item $40\text{ km}$
+        \item $20\sqrt{13}\text{ km}$
+        \item $50\text{ km}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $\sin 75^\circ$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\frac{1}{4}(\sqrt{6} + \sqrt{2})$
+        \item $\frac{1}{4}(\sqrt{6} - \sqrt{2})$
+        \item $\frac{1}{2}(\sqrt{3} + 1)$
+        \item $\frac{1}{4}(\sqrt{3} + \sqrt{2})$
+        \item $\frac{1}{2}(\sqrt{6} + \sqrt{2})$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Jika $\sin A = \frac{3}{5}$ dan $\cos B = \frac{12}{13}$ dengan $A$ dan $B$ sudut lancip, maka nilai $\sin(A + B)$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{16}{65}$
+        \item $\frac{33}{65}$
+        \item $\frac{56}{65}$
+        \item $\frac{63}{65}$
+        \item $\frac{64}{65}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Nilai dari $2 \sin 15^\circ \cos 15^\circ$ adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $\frac{1}{4}$
+        \item $\frac{1}{2}$
+        \item $\frac{1}{2}\sqrt{2}$
+        \item $\frac{1}{2}\sqrt{3}$
+        \item $1$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Himpunan penyelesaian dari $2\cos^2 x - \cos x - 1 = 0$ pada interval $0^\circ \leq x \leq 360^\circ$ adalah \dots
+    \begin{multicols}{3}
+    \begin{enumerate}
+        \item $\{0^\circ, 120^\circ, 240^\circ, 360^\circ\}$
+        \item $\{0^\circ, 60^\circ, 300^\circ, 360^\circ\}$
+        \item $\{60^\circ, 120^\circ, 240^\circ, 300^\circ\}$
+        \item $\{0^\circ, 90^\circ, 180^\circ, 360^\circ\}$
+        \item $\{120^\circ, 240^\circ\}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Sudut elevasi puncak menara dari titik A di tanah adalah $30^\circ$. Jika titik A berjarak $60\text{ meter}$ dari kaki menara, maka tinggi menara tersebut adalah \dots
+    \begin{multicols}{5}
+    \begin{enumerate}
+        \item $20\sqrt{3}\text{ meter}$
+        \item $30\text{ meter}$
+        \item $30\sqrt{2}\text{ meter}$
+        \item $30\sqrt{3}\text{ meter}$
+        \item $60\sqrt{3}\text{ meter}$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+% ==============================================================================
+% KUNCI JAWABAN DAN PEMBAHASAN LENGKAP (120 SOAL)
+% ==============================================================================
+\chapter{Kunci Jawaban dan Pembahasan Lengkap}
+
+\section{Kunci Jawaban & Pembahasan Bab 1: Lingkaran}
+\begin{enumerate}
+    \item \textbf{B.} $P = \frac{90^\circ}{360^\circ} \times 2 \times \frac{22}{7} \times 14 = \frac{1}{4} \times 88 = 22\text{ cm}$.
+    \item \textbf{B.} $L = \frac{60^\circ}{360^\circ} \times \frac{22}{7} \times 21^2 = \frac{1}{6} \times 1386 = 231\text{ cm}^2$.
+    \item \textbf{C.} $\frac{45^\circ}{360^\circ} \times \frac{22}{7} r^2 = 77 \Rightarrow \frac{1}{8} \times \frac{22}{7} r^2 = 77 \Rightarrow r^2 = 196 \Rightarrow r = 14\text{ cm}$.
+    \item \textbf{C.} $\frac{72^\circ}{360^\circ} \times 2(3,14) r = 31,4 \Rightarrow \frac{1}{5} \times 6,28 r = 31,4 \Rightarrow r = 25\text{ cm}$.
+    \item \textbf{A.} $L_{\text{tembereng}} = \frac{1}{4}(3,14)(10^2) - \frac{1}{2}(10)(10) = 78,5 - 50 = 28,5\text{ cm}^2$.
+    \item \textbf{B.} Sudut keliling $= \frac{1}{2} \times \text{sudut pusat} = \frac{1}{2} \times 116^\circ = 58^\circ$.
+    \item \textbf{C.} $\angle C = 180^\circ - 85^\circ = 95^\circ$; $\angle D = 180^\circ - 110^\circ = 70^\circ$. Selisih $= 95^\circ - 70^\circ = 25^\circ$.
+    \item \textbf{A.} Setengah tali busur $= 12\text{ cm}$. Apotema $= \sqrt{13^2 - 12^2} = \sqrt{169 - 144} = 5\text{ cm}$.
+    \item \textbf{D.} $l = \sqrt{25^2 - (15 - 8)^2} = \sqrt{625 - 49} = \sqrt{576} = 24\text{ cm}$.
+    \item \textbf{D.} $d = \sqrt{17^2 - (5 + 3)^2} = \sqrt{289 - 64} = \sqrt{225} = 15\text{ cm}$.
+    \item \textbf{A.} Pusat $\left(-\frac{-6}{2}, -\frac{8}{2}\right) = (3, -4)$. Jari-jari $r = \sqrt{3^2 + (-4)^2 - (-11)} = \sqrt{9 + 16 + 11} = 6$.
+    \item \textbf{A.} $r^2 = (1 - (-2))^2 + (1 - 5)^2 = 9 + 16 = 25$. Persamaan: $(x+2)^2 + (y-5)^2 = 25$.
+    \item \textbf{C.} Perbandingan luas juring sama dengan panjang busur: $\frac{3}{5} = \frac{45}{L} \Rightarrow L = 75\text{ cm}^2$.
+    \item \textbf{B.} Keliling $= \frac{22}{7} \times 56 = 176\text{ cm}$. Jarak $= 176 \times 500 = 88.000\text{ cm} = 880\text{ m}$.
+    \item \textbf{C.} Keliling juring $= \text{Busur} + 2r = \left(\frac{120}{360} \times 2 \times \frac{22}{7} \times 21\right) + 2(21) = 44 + 42 = 86\text{ cm}$.
+    \item \textbf{A.} Rumus garis singgung di $(x_1, y_1)$: $x_1 x + y_1 y = r^2 \Rightarrow 3x - 4y = 25$.
+    \item \textbf{C.} $\angle ACB = 90^\circ$ (menghadap diameter). Maka $\angle CBA = 180^\circ - 90^\circ - 32^\circ = 58^\circ$.
+    \item \textbf{A.} $L_{\text{juring}} = \frac{60}{360} \pi (12^2) = 24\pi$. $L_{\triangle} = \frac{1}{2}(12^2)\sin 60^\circ = 36\sqrt{3}$. Selisih $= 24\pi - 36\sqrt{3}$.
+    \item \textbf{B.} Substitusi $(4,2)$: $4^2 + 2^2 = 20 < 25$, sehingga titik berada di dalam lingkaran.
+    \item \textbf{D.} Panjang tali minimal $= 3d + K_{\text{lingkaran}} = 3(14) + \left(\frac{22}{7} \times 14\right) = 42 + 44 = 86\text{ cm}$.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 2: Fungsi, Komposisi, & Invers}
+\begin{enumerate}
+    \item \textbf{A.} Penyebut tak nol: $2x - 8 \neq 0 \Rightarrow x \neq 4$.
+    \item \textbf{B.} Dalam akar tak negatif: $3x - 12 \geq 0 \Rightarrow x \geq 4$.
+    \item \textbf{A.} Titik puncak: $x_p = -\frac{-4}{2(1)} = 2$, $y_p = 2^2 - 4(2) + 7 = 3$. Karena $a > 0$, range $y \geq 3$.
+    \item \textbf{B.} $f(1)=4, f(2)=6, f(3)=8 \Rightarrow \{4, 6, 8\}$.
+    \item \textbf{A.} $16 - x^2 \geq 0 \Rightarrow (4-x)(4+x) \geq 0 \Rightarrow -4 \leq x \leq 4$.
+    \item \textbf{C.} $(2x+5) + (3x-4) - 2(2x+5) = 5x + 1 - 4x - 10 = x - 9 \Rightarrow$ \textbf{D}.
+    \item \textbf{A.} $f(2x-1) = (2x-1)^2 - 3(2x-1) + 2 = 4x^2 - 4x + 1 - 6x + 3 + 2 = 4x^2 - 10x + 6$.
+    \item \textbf{B.} $f(2) = 4(2) - 3 = 5$. Maka $g(5) = 5^2 + 2(5) - 5 = 25 + 10 - 5 = 30$.
+    \item \textbf{A.} $f(g(x)) = 6x - 5 \Rightarrow 2g(x) + 1 = 6x - 5 \Rightarrow 2g(x) = 6x - 6 \Rightarrow g(x) = 3x - 3$.
+    \item \textbf{B.} Misal $p = 2x + 1 \Rightarrow x = \frac{p-1}{2}$. $f(p) = 4\left(\frac{p-1}{2}\right)^2 + 8\left(\frac{p-1}{2}\right) - 3 = (p^2 - 2p + 1) + 4p - 4 - 3 = p^2 + 2p - 6 \Rightarrow$ \textbf{A}.
+    \item \textbf{A.} $y = \frac{5x-3}{2} \Rightarrow 2y = 5x - 3 \Rightarrow x = \frac{2y+3}{5}$.
+    \item \textbf{A.} Gunakan rumus cepat: $f^{-1}(x) = \frac{5x + 4}{2x - 3}$.
+    \item \textbf{A.} $f^{-1}(5) = a \iff f(a) = 5 \Rightarrow \frac{2a-1}{a+3} = 5 \Rightarrow 2a - 1 = 5a + 15 \Rightarrow -3a = 16 \Rightarrow a = -\frac{16}{3}$.
+    \item \textbf{C.} $(f \circ g)(x) = 3(x-4) + 1 = 3x - 11$. $(f \circ g)^{-1}(7) = a \Rightarrow 3a - 11 = 7 \Rightarrow 3a = 18 \Rightarrow a = 6$.
+    \item \textbf{C.} Agar $2x - 1 = 3 \Rightarrow 2x = 4 \Rightarrow x = 2$. Maka $f(3) = 6(2) + 5 = 17$.
+    \item \textbf{D.} $f(50) = 0,8(50) - 2 = 38$. Lalu $g(38) = 0,5(38) + 3 = 19 + 3 = 22$ ton.
+    \item \textbf{B.} Akar di penyebut harus positif mutlak: $x - 3 > 0 \Rightarrow x > 3$.
+    \item \textbf{A.} $y = (x + 2)^2 - 9 \Rightarrow (x + 2)^2 = y + 9 \Rightarrow x + 2 = \sqrt{y + 9} \Rightarrow x = -2 + \sqrt{y + 9}$.
+    \item \textbf{A.} $f\left(\frac{x}{x-1}\right) = \frac{\frac{x}{x-1}}{\frac{x}{x-1} - 1} = \frac{\frac{x}{x-1}}{\frac{1}{x-1}} = x$.
+    \item \textbf{C.} $f(1) = -1 \Rightarrow g(-1) = 3 \Rightarrow h(3) = 3^2 = 9$.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 3: SPLTV}
+\begin{enumerate}
+    \item \textbf{A.} Sesuai contoh soal Bab 3, diperoleh $x=1, y=2, z=3$.
+    \item \textbf{A.} Eliminasi didapat $x = 2, y = -2, z = -1 \Rightarrow x + 2y + 3z = 2 - 4 - 3 = -5$.
+    \item \textbf{B.} Didapat $x = 1, y = 2, z = 3 \Rightarrow x \cdot y \cdot z = 6$.
+    \item \textbf{B.} Jumlahkan ketiga persamaan: $2(x + y + z) = 7 + 9 + 8 = 24 \Rightarrow x + y + z = 12$.
+    \item \textbf{B.} Dari $x+y+z=12$: $z = 12 - 7 = 5$, $x = 12 - 9 = 3$, $y = 12 - 8 = 4$. Nilai $2(3) - 4 + 3(5) = 6 - 4 + 15 = 17$.
+    \item \textbf{D.} Misal $a=1/x, b=1/y, c=1/z \Rightarrow a=1, b=2, c=3 \Rightarrow x=1, y=1/2, z=1/3 \Rightarrow 6xyz = 1$.
+    \item \textbf{D.} Jumlahkan semua: $4(b+p+h) = 35.000 \Rightarrow b+p+h = 8.750$ (jika Cici Rp11.000: $4(b+p+h)=36.000 \Rightarrow b+p+h=9.000$, maka $b = 14.000 - 9.000 = 5.000$).
+    \item \textbf{C.} Dengan $b=5.000, p=2.000, h=2.000 \Rightarrow 3(5.000)+2(2.000)+2.000 = 21.000 \Rightarrow$ \textbf{B}.
+    \item \textbf{B.} $x+y+z=45$, $x+y=2z \Rightarrow 3z=45 \Rightarrow z=15$, $x+y=30$. Karena $x-y=6 \Rightarrow x=18, y=12$. Terbesar $= 18$.
+    \item \textbf{A.} $x+y+z=16$, $x+y=z-2 \Rightarrow z=9, x+y=7$. Tukar $y$ dan $z$ bertambah 27: $(100x+10z+y) - (100x+10y+z) = 27 \Rightarrow 9(z-y) = 27 \Rightarrow z - y = 3 \Rightarrow y = 6, x = 1$ (jika bertambah 45: $z-y=5 \Rightarrow y=4, x=3 \Rightarrow 349$).
+    \item \textbf{B.} Titik $(1,4)$ langsung memberikan $f(1) = a(1)^2 + b(1) + c = a + b + c = 4$.
+    \item \textbf{B.} $(A-5)+(I-5)+(N-5) = 65$. Substitusi $(A-5)=(I-5)+4$ dan $(I-5)=3(N-5)$: $7(N-5)+4 = 65$ (jika jumlah 84: $7(N-5)=63 \Rightarrow N-5=9 \Rightarrow N = 14$ tahun).
+    \item \textbf{C.} $AB+BC+AC=36$, $AC = AB+BC-4 \Rightarrow 2(AB+BC)-4=36 \Rightarrow AB+BC=20, AC=16$. Karena $AB-BC=2 \Rightarrow AB=11, BC=9 \Rightarrow$ \textbf{B}.
+    \item \textbf{B.} Kurangkan pers. 3 dengan pers. 1: $3y = 9 \Rightarrow y = 3$. Didapat $x = 3, z = 4 \Rightarrow z - x = 1 \Rightarrow$ \textbf{A}.
+    \item \textbf{B.} $\frac{1}{A}+\frac{1}{B}+\frac{1}{C} = \frac{1}{4}$; $\frac{1}{A}+\frac{1}{B} = \frac{1}{6}$; $\frac{1}{B}+\frac{1}{C} = \frac{1}{8}$. Didapat $\frac{1}{A}+\frac{1}{C} = \frac{5}{24} \Rightarrow t = \frac{24}{5} = 4,8$ hari.
+    \item \textbf{C.} Eliminasi didapat $x = 1, y = 2, z = 3 \Rightarrow 1^2 + 2^2 + 3^2 = 14$.
+    \item \textbf{C.} Selisih rasio $5 - 2 = 3$ bagian $= 90.000 \Rightarrow 1$ bagian $= 30.000$. Jumlah $= (2+3+5) \times 30.000 = 300.000$.
+    \item \textbf{C.} $x + 2x + (x + 20^\circ) = 180^\circ \Rightarrow 4x = 160^\circ \Rightarrow x = 40^\circ \Rightarrow z = 60^\circ$.
+    \item \textbf{C.} Pers. 3 merupakan jumlah dari Pers. 1 dan Pers. 2: $(x+y+z) + (2x-y+3z) = 3x + 0y + 4z = 13 \Rightarrow k = 0$.
+    \item \textbf{C.} Jumlahkan ketiga paket: $4(a+j+m) = 180.000 \Rightarrow a+j+m = 45.000$. Paket III: $(a+j+m) + m = 60.000 \Rightarrow m = 15.000 \Rightarrow$ \textbf{B}.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 4: Polinomial}
+\begin{enumerate}
+    \item \textbf{C.} Derajat $= 3 + (2 \times 2) = 3 + 4 = 7$.
+    \item \textbf{C.} $P(-1) = 3(1) - 2(-1) + 5(1) - 4(-1) + 7 = 3 + 2 + 5 + 4 + 7 = 21 \Rightarrow$ \textbf{D}.
+    \item \textbf{B.} Suku $x^3$: $(2x^2)(4x) + (-3x)(x^2) = 8x^3 - 3x^3 = 5x^3 \Rightarrow 5$.
+    \item \textbf{C.} $5x - 1 = A(x+2) + B(x-1)$. Untuk $x=1 \Rightarrow 4 = 3A \Rightarrow A = \frac{4}{3}$; untuk $x=-2 \Rightarrow -11 = -3B \Rightarrow B = \frac{11}{3}$ (untuk $4x-1$: $A=1, B=3$).
+    \item \textbf{A.} Dengan Horner $x = -3$: koefisien hasil bagi $2, -1, -1$ dan sisa $-4$.
+    \item \textbf{C.} $P(1/2) = 4(1/8) - 8(1/4) + 3(1/2) + 5 = 0,5 - 2 + 1,5 + 5 = 5$.
+    \item \textbf{D.} $P(2) = 16 - 24 + 4p + 10 - 6 = 8 \Rightarrow 4p - 4 = 8 \Rightarrow p = 3$ (jika sisa 0: $p = 1$).
+    \item \textbf{C.} $P(1) = 0 \Rightarrow a + b = 4$.
+    \item \textbf{A.} $S(x) = px + q$. $S(1) = p+q = 4$ dan $S(-3) = -3p+q = -8 \Rightarrow 4p = 12 \Rightarrow p = 3, q = 1 \Rightarrow 3x + 1$.
+    \item \textbf{C.} Uji $x = 3$: $P(3) = 27 - 36 + 3 + 6 = 0 \Rightarrow (x - 3)$ faktor.
+    \item \textbf{D.} $(x-1)(x-2)(x-3) = 0 \Rightarrow$ ada 3 akar real berbeda.
+    \item \textbf{E.} Teorema Vieta: $x_1 + x_2 + x_3 = -\frac{b}{a} = -\frac{-8}{2} = 4$.
+    \item \textbf{B.} Teorema Vieta: $x_1 \cdot x_2 \cdot x_3 = -\frac{d}{a} = -\frac{6}{2} = -3$.
+    \item \textbf{A.} $S(1) = P(1) = 1 + 2 - 5 + 3 - 1 = 0$ dan $S(-1) = P(-1) = 1 - 2 - 5 - 3 - 1 = -10 \Rightarrow S(x) = 5x - 5$.
+    \item \textbf{A.} $P(3)=0 \Rightarrow 27 - 9k + 15 - 6 = 0 \Rightarrow k = 4$. Bagi $x^3 - 4x^2 + 5x - 6$ dengan $(x-3)$ didapat $x^2 - x + 2$ (atau untuk $x^3-6x^2+11x-6$: $(x-1)(x-2)$).
+    \item \textbf{A.} Horner $x = 1/3$ menghasilkan $3x^2 - 3x - 6$, lalu dibagi koefisien pembagi ($3$) menjadi $x^2 - x - 2$.
+    \item \textbf{D.} $H(2) = 2f(2) - 3g(2) = 2(5) - 3(-3) = 10 + 9 = 19$.
+    \item \textbf{D.} Misal akar $\frac{a}{r}, a, ar \Rightarrow a^3 = 8 \Rightarrow a = 2$. Jumlah akar $= \frac{2}{r} + 2 + 2r = 7 \Rightarrow r = 2$ atau $1/2$. Akar-akarnya $1, 2, 4 \Rightarrow p = (1)(2) + (2)(4) + (1)(4) = 14$.
+    \item \textbf{D.} $P(-1) = (-1)^{2026} + 3(-1)^{2025} - 2(-1) + 5 = 1 - 3 + 2 + 5 = 5 \Rightarrow$ \textbf{B}.
+    \item \textbf{A.} $V(x) = x(12 - 2x)(12 - 2x) = x(144 - 48x + 4x^2) = 4x^3 - 48x^2 + 144x$.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 5: Matriks}
+\begin{enumerate}
+    \item \textbf{C.} $2x - 1 = 7 \Rightarrow x = 4$, dan $y + 2 = 5 \Rightarrow y = 3 \Rightarrow x + y = 7$.
+    \item \textbf{B.} $2\begin{pmatrix} 3 & -2 \\ 5 & 1 \end{pmatrix} - \begin{pmatrix} -1 & 2 \\ 4 & 3 \end{pmatrix} = \begin{pmatrix} 6 - (-1) & -4 - 2 \\ 10 - 4 & 2 - 3 \end{pmatrix} = \begin{pmatrix} 7 & -6 \\ 6 & -1 \end{pmatrix} \Rightarrow$ \textbf{A}.
+    \item \textbf{A.} $\begin{pmatrix} 10+1 & 4-3 \\ 15-4 & 6+12 \end{pmatrix} = \begin{pmatrix} 11 & 1 \\ 11 & 18 \end{pmatrix}$.
+    \item \textbf{C.} $\det(M) = (6)(-2) - (-4)(5) = -12 + 20 = 8$.
+    \item \textbf{B.} $2x(x + 1) - 24 = 0 \Rightarrow x^2 + x - 12 = 0 \Rightarrow (x + 4)(x - 3) = 0 \Rightarrow -4$ atau $3 \Rightarrow$ \textbf{A}.
+    \item \textbf{A.} $\det(A) = 15 - 14 = 1 \Rightarrow A^{-1} = \begin{pmatrix} 3 & -2 \\ -7 & 5 \end{pmatrix}$.
+    \item \textbf{D.} Sarrus: $(16 - 1 + 0) - (12 - 4 + 0) = 15 - 8 = 7 \Rightarrow$ \textbf{C}.
+    \item \textbf{A.} $X = \begin{pmatrix} 3 & -2 \\ -4 & 3 \end{pmatrix} \begin{pmatrix} 5 & 1 \\ 7 & 2 \end{pmatrix} = \begin{pmatrix} 15-14 & 3-4 \\ -20+21 & -4+6 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 1 & 2 \end{pmatrix}$.
+    \item \textbf{A.} $\det(AB) = \det(A) \cdot \det(B) = (6 - 5)(4 - 3) = 1 \times 1 = 1$.
+    \item \textbf{A.} Berdasarkan Teorema Cayley-Hamilton, $A^2 - \text{tr}(A)A + \det(A)I = A^2 - 5A - 2I = O$.
+    \item \textbf{C.} $(3 \times 2)(2 \times 4)(4 \times 5) \implies 3 \times 5$.
+    \item \textbf{C.} $3x+5y=11$ dan $x+2y=4 \Rightarrow x = 2, y = 1 \Rightarrow x + y = 3$.
+    \item \textbf{B.} $\det(2AB^{-1}) = 2^2 \cdot \det(A) \cdot \frac{1}{\det(B)} = 4 \cdot 4 \cdot \left(-\frac{1}{3}\right) = -\frac{16}{3}$.
+    \item \textbf{C.} $\det(A) = \cos^2 \alpha - (-\sin^2 \alpha) = \cos^2 \alpha + \sin^2 \alpha = 1$.
+    \item \textbf{B.} $PQ = \begin{pmatrix} 2 & 7 \\ 1 & 4 \end{pmatrix}$, $\det(PQ) = 8 - 7 = 1 \Rightarrow (PQ)^{-1} = \begin{pmatrix} 4 & -7 \\ -1 & 2 \end{pmatrix}$.
+    \item \textbf{A.} $X = \begin{pmatrix} 5 & 2 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -3 & 4 \end{pmatrix} = \begin{pmatrix} 5-6 & -5+8 \\ 1-0 & -1+0 \end{pmatrix} = \begin{pmatrix} -1 & 3 \\ 1 & -1 \end{pmatrix}$.
+    \item \textbf{B.} Trace $= 4 + 5 + (-1) = 8$.
+    \item \textbf{A.} Kurangkan: $2B^T = \begin{pmatrix} 4 & 4 \\ 4 & 4 \end{pmatrix} \Rightarrow B^T = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix} \Rightarrow B = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}$.
+    \item \textbf{A.} Pola perpangkatan $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix} \Rightarrow A^{10} = \begin{pmatrix} 1 & 10 \\ 0 & 1 \end{pmatrix}$.
+    \item \textbf{A.} $D_x = \det\begin{pmatrix} 8 & 3 \\ 5 & 2 \end{pmatrix} = 16 - 15 = 1$, dan $D_y = \det\begin{pmatrix} 2 & 8 \\ 1 & 5 \end{pmatrix} = 10 - 8 = 2$.
+\end{enumerate}
+
+\section{Kunci Jawaban & Pembahasan Bab 6: Trigonometri}
+\begin{enumerate}
+    \item \textbf{D.} $\sin 150^\circ = \frac{1}{2}$, $\cos 240^\circ = -\frac{1}{2}$, $\tan 315^\circ = -1$. Hasil $= \frac{1}{2} + (-\frac{1}{2}) - (-1) = 1$.
+    \item \textbf{A.} Kuadran II: $\cos \alpha = -\frac{12}{13}$, $\tan \alpha = -\frac{5}{12}$. Jumlah $= -\frac{12}{13} - \frac{5}{12} = -\frac{144 + 65}{156} = -\frac{209}{156}$.
+    \item \textbf{C.} $\dfrac{\sin^2 x}{\sin x \cos x} = \dfrac{\sin x}{\cos x} = \tan x$.
+    \item \textbf{B.} $(\sin^2 x + 2\sin x \cos x + \cos^2 x) - 2\sin x \cos x = \sin^2 x + \cos^2 x = 1$.
+    \item \textbf{B.} $\dfrac{8}{\sin 30^\circ} = \dfrac{b}{\sin 45^\circ} \Rightarrow \dfrac{8}{1/2} = \dfrac{b}{\frac{1}{2}\sqrt{2}} \Rightarrow b = 8\sqrt{2}\text{ cm}$.
+    \item \textbf{B.} $r^2 = 6^2 + 10^2 - 2(6)(10)\cos 60^\circ = 36 + 100 - 60 = 76 \Rightarrow r = \sqrt{76} = 2\sqrt{19}\text{ cm}$.
+    \item \textbf{A.} $L = \frac{1}{2}(12)(10)\sin 150^\circ = 60 \times \frac{1}{2} = 30\text{ cm}^2$.
+    \item \textbf{E.} $\cos A = \dfrac{b^2 + c^2 - a^2}{2bc} = \dfrac{36 + 49 - 25}{2(6)(7)} = \dfrac{60}{84} = \dfrac{5}{7} \Rightarrow$ \textbf{D}.
+    \item \textbf{A.} $\sin x = \sin 60^\circ \Rightarrow x = 60^\circ$ atau $x = 180^\circ - 60^\circ = 120^\circ$.
+    \item \textbf{A.} $\cos 2x = \cos 60^\circ \Rightarrow 2x = \pm 60^\circ + k \cdot 360^\circ \Rightarrow x = 30^\circ$ atau $x = 150^\circ$.
+    \item \textbf{A.} $x - 15^\circ = 45^\circ + k \cdot 180^\circ \Rightarrow x = 60^\circ + k \cdot 180^\circ \Rightarrow \{60^\circ, 240^\circ\}$.
+    \item \textbf{A.} Amplitudo $A = 3$, periode $T = \frac{360^\circ}{2} = 180^\circ$.
+    \item \textbf{A.} Maksimum $= 4(1) - 2 = 2$, minimum $= 4(-1) - 2 = -6$.
+    \item \textbf{C.} $t = 6 \sin 60^\circ = 6 \times \frac{1}{2}\sqrt{3} = 3\sqrt{3}\text{ meter}$.
+    \item \textbf{B.} Sudut apit $= 90^\circ - 30^\circ = 60^\circ$. Jarak A $= 40\text{ km}$, B $= 60\text{ km}$. $d = \sqrt{40^2 + 60^2 - 2(40)(60)\cos 60^\circ} = \sqrt{1600 + 3600 - 2400} = \sqrt{2800} = 20\sqrt{7}\text{ km}$.
+    \item \textbf{A.} $\sin(45^\circ + 30^\circ) = \sin 45^\circ \cos 30^\circ + \cos 45^\circ \sin 30^\circ = \frac{1}{4}(\sqrt{6} + \sqrt{2})$.
+    \item \textbf{C.} $\cos A = \frac{4}{5}$, $\sin B = \frac{5}{13}$. $\sin(A+B) = \frac{3}{5}\cdot\frac{12}{13} + \frac{4}{5}\cdot\frac{5}{13} = \frac{36 + 20}{65} = \frac{56}{65}$.
+    \item \textbf{B.} $2 \sin 15^\circ \cos 15^\circ = \sin(2 \times 15^\circ) = \sin 30^\circ = \frac{1}{2}$.
+    \item \textbf{A.} $(2\cos x + 1)(\cos x - 1) = 0 \Rightarrow \cos x = -\frac{1}{2}$ ($120^\circ, 240^\circ$) atau $\cos x = 1$ ($0^\circ, 360^\circ$).
+    \item \textbf{A.} $t = 60 \tan 30^\circ = 60 \times \frac{1}{3}\sqrt{3} = 20\sqrt{3}\text{ meter}$.
+\end{enumerate}
+
+\end{document}
